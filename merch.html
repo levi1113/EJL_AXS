@@ -7,24 +7,79 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         * { font-family: 'Inter', sans-serif; }
+        
+        /* ===== COLORES ===== */
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --border-light: #e5e7eb;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);
+            --glass-bg: rgba(255,255,255,0.7);
+            --glass-border: rgba(255,255,255,0.2);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* ===== GLASSMORPHISM ===== */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .glass-input {
+            background: rgba(0,0,0,0.03);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+        .glass-input:focus {
+            background: white;
+            border-color: #6b7280;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+            outline: none;
+        }
+        .glass-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ===== TARJETAS DE PRODUCTOS ===== */
         .product-card {
             transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            backdrop-filter: blur(12px);
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            position: relative;
         }
         .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
         }
+
         .product-card .image-wrapper {
             transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .product-card:hover .image-wrapper {
             transform: scale(1.04);
         }
+
+        /* ===== FILTROS ===== */
         .filter-link {
             position: relative;
             transition: all 0.3s ease;
             cursor: pointer;
+            color: var(--text-secondary);
         }
         .filter-link::after {
             content: '';
@@ -33,31 +88,35 @@
             left: 0;
             width: 0;
             height: 1.5px;
-            background: #4f46e5;
+            background: var(--text-primary);
             transition: width 0.3s ease;
+        }
+        .filter-link.active {
+            color: var(--text-primary);
+            font-weight: 500;
         }
         .filter-link.active::after {
             width: 100%;
         }
-        .filter-link.active {
-            color: #111827;
-            font-weight: 500;
-        }
         .filter-link:hover::after {
             width: 100%;
         }
+
+        /* ===== BOTONES ===== */
         .btn-outline {
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--border-light);
             transition: all 0.3s ease;
             background: transparent;
+            color: var(--text-secondary);
         }
         .btn-outline:hover {
-            border-color: #4f46e5;
-            background: #f5f3ff;
-            color: #4f46e5;
+            border-color: var(--text-primary);
+            background: #f1f3f5;
+            color: var(--text-primary);
         }
+
         .btn-primary {
-            background: #111827;
+            background: var(--text-primary);
             color: white;
             transition: all 0.3s ease;
             border: 1px solid transparent;
@@ -65,46 +124,54 @@
         .btn-primary:hover {
             background: #1f2937;
             transform: translateY(-1px);
-            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.2);
         }
+
+        /* ===== INPUTS ===== */
         .input-search {
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--border-light);
             transition: all 0.3s ease;
             background: #fafafa;
+            color: var(--text-primary);
         }
         .input-search:focus {
-            border-color: #4f46e5;
+            border-color: #6b7280;
             background: white;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+            outline: none;
         }
-        .input-search:focus + svg {
-            color: #4f46e5;
-        }
+
         .select-sort {
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--border-light);
             background: #fafafa;
+            color: var(--text-primary);
             transition: all 0.3s ease;
         }
         .select-sort:focus {
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.08);
+            border-color: #6b7280;
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
+            outline: none;
         }
+
+        /* ===== PAGINACIÓN ===== */
         .pagination-btn {
             transition: all 0.3s ease;
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--border-light);
             background: transparent;
-            color: #6b7280;
+            color: var(--text-secondary);
         }
         .pagination-btn:hover:not(.active) {
-            border-color: #4f46e5;
-            color: #4f46e5;
-            background: #f5f3ff;
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background: #f1f3f5;
         }
         .pagination-btn.active {
-            background: #111827;
+            background: var(--text-primary);
             color: white;
-            border-color: #111827;
+            border-color: var(--text-primary);
         }
+
+        /* ===== CARRITO ===== */
         .cart-item {
             animation: slideIn 0.3s ease-out;
         }
@@ -112,9 +179,11 @@
             from { opacity: 0; transform: translateX(20px); }
             to { opacity: 1; transform: translateX(0); }
         }
+
         .cart-sidebar-open {
             transform: translateX(0) !important;
         }
+
         .cart-overlay {
             position: fixed;
             inset: 0;
@@ -129,45 +198,149 @@
             opacity: 1;
             pointer-events: all;
         }
+
+        /* ===== PERFIL ===== */
         .profile-pic {
             width: 40px;
             height: 40px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255,255,255,0.2);
+            border: 2px solid rgba(0,0,0,0.1);
         }
         .profile-pic-large {
             width: 80px;
             height: 80px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid rgba(79,70,229,0.3);
+            border: 3px solid rgba(0,0,0,0.08);
         }
+
+        /* ===== BANNER ===== */
+        .banner-gradient {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        /* ===== MENÚ HAMBURGUESA ===== */
+        .mobile-menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 85%;
+            max-width: 320px;
+            height: 100%;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(24px);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            z-index: 200;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 24px 20px;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px -20px rgba(0,0,0,0.2);
+        }
+        .mobile-menu-panel.open {
+            transform: translateX(0);
+        }
+
+        .mobile-menu-panel .menu-item {
+            display: block;
+            padding: 12px 16px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .mobile-menu-panel .menu-item:hover {
+            background: #f1f3f5;
+            color: var(--text-primary);
+        }
+
+        .menu-close-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f3f5;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+        }
+        .menu-close-btn:hover {
+            background: #e5e7eb;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1023px) {
+            .sidebar-desktop {
+                display: none !important;
+            }
+            .sidebar-mobile-trigger {
+                display: flex !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar-mobile-trigger {
+                display: none !important;
+            }
+            .sidebar-desktop {
+                display: block !important;
+            }
+        }
+
+        /* ===== MODALES GLASS ===== */
+        .glass-modal {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            border-radius: 1.5rem;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+
         .saludo-glass {
             background: rgba(0,0,0,0.03);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(0,0,0,0.05);
         }
-        .glass-modal {
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.2);
-        }
-        .glass-input {
-            background: rgba(0,0,0,0.03);
-            border: 1px solid rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-            color: #1f2937;
-        }
-        .glass-input:focus {
-            background: rgba(255,255,255,0.8);
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
-        }
-        .glass-input::placeholder {
-            color: #9ca3af;
-        }
+
         .file-input-wrapper {
             position: relative;
             overflow: hidden;
@@ -182,23 +355,47 @@
             height: 100%;
             cursor: pointer;
         }
-        .glass-text {
-            color: #1f2937;
+
+        .banner-text-slide {
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
-        .glass-text-light {
-            color: #6b7280;
+
+        /* ===== ESTILO TIPO APP ===== */
+        @media (max-width: 640px) {
+            .app-container {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+            .product-card {
+                border-radius: 1rem;
+            }
+            .product-card .image-wrapper {
+                max-height: 160px;
+                object-fit: contain;
+            }
+        }
+
+        /* ===== BANNER SHOWCASE ===== */
+        .banner-item {
+            transition: all 0.3s ease;
+        }
+        .banner-item:hover {
+            transform: scale(1.02);
+        }
+        .banner-track {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
     </style>
 </head>
-<body class="bg-[#f8f9fa]">
+<body>
 
     <!-- ========== BANNER SUPERIOR ========== -->
-    <div id="topBanner" class="relative w-full bg-[#0a0a0a] py-2 sm:py-2.5 md:py-3 overflow-hidden border-b border-white/5">
+    <div id="topBanner" class="relative w-full banner-gradient py-2 sm:py-2.5 md:py-3 overflow-hidden border-b border-white/5">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <div class="flex items-center justify-between">
                 <div class="flex-1 flex items-center justify-center sm:justify-start overflow-hidden">
-                    <div id="bannerText" class="text-white/70 text-[10px] sm:text-[11px] md:text-xs font-light tracking-wide whitespace-nowrap transition-all duration-700 ease-in-out">
-                        <span class="text-indigo-400 font-medium">✦</span> Usa el código <span class="text-white font-medium">EJL15</span> en tu primera compra
+                    <div id="bannerText" class="text-white/70 text-[10px] sm:text-[11px] md:text-xs font-light tracking-wide whitespace-nowrap banner-text-slide">
+                        <span class="text-white font-medium">✦</span> Usa el código <span class="text-white font-medium">EJL15</span> en tu primera compra
                     </div>
                 </div>
                 <div class="hidden sm:flex items-center gap-3 md:gap-4 flex-shrink-0">
@@ -213,11 +410,120 @@
         </div>
     </div>
 
+    <!-- ========== NAVBAR ========== -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100/80 py-3 sm:py-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button id="menuHamburgerBtn" class="sidebar-mobile-trigger lg:hidden p-1.5 rounded-lg hover:bg-gray-100 transition">
+                        <svg class="w-6 h-6 text-gray-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    <a href="index.html" class="text-xl font-light text-gray-900 tracking-tight">EJL<span class="text-gray-400">.</span> Merch</a>
+                </div>
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <button onclick="toggleCart()" class="relative p-1.5 rounded-lg hover:bg-gray-100 transition">
+                        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25l-1.5-6.75m12.75 6.75a3 3 0 103 3m-3-3h3m-3 3a3 3 0 103 3" />
+                        </svg>
+                        <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gray-900 text-white text-[10px] font-medium flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MENÚ HAMBURGUESA ========== -->
+    <div id="mobileMenuOverlay" class="mobile-menu-overlay" onclick="cerrarMenuHamburguesa()"></div>
+    <div id="mobileMenuPanel" class="mobile-menu-panel">
+        <div class="flex items-center justify-between mb-6">
+            <span class="text-xl font-light text-gray-900 tracking-tight">EJL<span class="text-gray-400">.</span> Merch</span>
+            <button onclick="cerrarMenuHamburguesa()" class="menu-close-btn">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="relative mb-4">
+            <input type="text" id="searchInputMobile" placeholder="Buscar producto..." 
+                   class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+            <svg class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-3.5 sm:w-4 h-3.5 sm:h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-[10px] font-medium text-gray-400 uppercase tracking-widest mb-2">Categorías</h4>
+            <ul class="space-y-1 text-sm" id="categoriaListMobile">
+                <li><a href="#" class="filter-link active text-gray-900" data-categoria="todos">Todos</a></li>
+                <li><a href="#" class="filter-link text-gray-500" data-categoria="playeras">Playeras</a></li>
+                <li><a href="#" class="filter-link text-gray-500" data-categoria="sudaderas">Sudaderas</a></li>
+                <li><a href="#" class="filter-link text-gray-500" data-categoria="gorras">Gorras</a></li>
+                <li><a href="#" class="filter-link text-gray-500" data-categoria="accesorios">Accesorios</a></li>
+            </ul>
+        </div>
+
+        <div class="mb-4">
+            <h4 class="text-[10px] font-medium text-gray-400 uppercase tracking-widest mb-2">Precio</h4>
+            <div class="flex items-center gap-2">
+                <input type="number" id="priceMinMobile" placeholder="$ Min" 
+                       class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+                <span class="text-gray-300 text-xs">—</span>
+                <input type="number" id="priceMaxMobile" placeholder="$ Max" 
+                       class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+            </div>
+            <button id="applyPriceFilterMobile" class="mt-2 w-full py-2 rounded-xl btn-primary text-xs font-medium transition">
+                Aplicar filtro
+            </button>
+        </div>
+
+        <div id="authButtonsMobile" class="mt-6 pt-4 border-t border-gray-100">
+            <div id="userLoggedInMobile" class="hidden">
+                <div class="flex items-center gap-3 mb-3">
+                    <img id="userProfilePicMobile" src="" alt="Perfil" class="profile-pic">
+                    <div>
+                        <p id="userDisplayNameMobile" class="text-gray-900 font-medium text-sm">Usuario</p>
+                        <p id="userDisplayEmailMobile" class="text-gray-400 text-xs">correo@ejemplo.com</p>
+                    </div>
+                </div>
+                <button onclick="cerrarSesion()" class="w-full px-3 py-2 rounded-xl bg-red-500/10 text-red-500 text-xs font-medium hover:bg-red-500/20 transition">
+                    Cerrar sesión
+                </button>
+                <button onclick="abrirPerfil()" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-medium hover:bg-gray-200 transition">
+                    Editar perfil
+                </button>
+                <button onclick="verHistorial()" class="w-full mt-1.5 px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition">
+                    📜 Ver historial de compras
+                </button>
+            </div>
+            <div id="userLoggedOutMobile">
+                <div class="flex gap-2">
+                    <button onclick="abrirLogin()" class="flex-1 px-3 py-2 rounded-xl bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition">
+                        Iniciar sesión
+                    </button>
+                    <button onclick="abrirRegistro()" class="flex-1 px-3 py-2 rounded-xl btn-outline text-gray-700 text-xs font-medium transition">
+                        Registrarse
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-gray-100">
+            <a href="index.html" class="menu-item">Inicio</a>
+            <a href="nosotros.html" class="menu-item">Nosotros</a>
+            <a href="ubicacion.html" class="menu-item">Ubicación</a>
+            <a href="eventos.html" class="menu-item">Eventos</a>
+            <a href="galeria.html" class="menu-item">Galería</a>
+            <a href="involucrate.html" class="menu-item">Involúcrate</a>
+        </div>
+    </div>
+
     <!-- ========== MERCH · TIENDA EJL ========== -->
-    <section class="py-8 sm:py-12 md:py-20" id="tiendaMerch">
+    <section class="py-6 sm:py-8 md:py-12 lg:py-16 app-container" id="tiendaMerch">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             
-            <!-- Breadcrumb -->
             <div class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-gray-400 mb-4 sm:mb-6 md:mb-8">
                 <a href="index.html" class="hover:text-gray-800 transition">Inicio</a>
                 <svg class="w-3 h-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -226,22 +532,66 @@
                 <span class="text-gray-800 font-medium">Merch</span>
             </div>
 
+            <!-- ========== BANNER SHOWCASE ========== -->
+            <section class="relative w-full overflow-hidden py-4 sm:py-6 md:py-8 mb-4 sm:mb-6 md:mb-8 rounded-2xl">
+                <div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 rounded-2xl">
+                    <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-50"></div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent"></div>
+                </div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
+                    <div class="flex items-center justify-between mb-3 sm:mb-4 md:mb-6">
+                        <div>
+                            <h3 class="text-white text-lg sm:text-xl md:text-2xl font-light tracking-tight">
+                                <span class="font-medium">Colección</span> EJL
+                            </h3>
+                            <p class="text-white/40 text-[10px] sm:text-xs uppercase tracking-widest mt-0.5">Artículos destacados</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-white/30 text-[8px] sm:text-[10px] uppercase tracking-wider hidden sm:block">Desliza →</span>
+                            <div class="flex gap-1">
+                                <button id="bannerPrev" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/10 backdrop-blur-sm text-white/60 hover:bg-white/20 hover:text-white transition flex items-center justify-center border border-white/10">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                    </svg>
+                                </button>
+                                <button id="bannerNext" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-white/10 backdrop-blur-sm text-white/60 hover:bg-white/20 hover:text-white transition flex items-center justify-center border border-white/10">
+                                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative overflow-hidden">
+                        <div id="bannerTrack" class="flex gap-3 sm:gap-4 md:gap-5 banner-track">
+                            <!-- Se genera con JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center gap-1.5 mt-3 sm:mt-4">
+                        <div id="bannerDots" class="flex gap-1.5">
+                            <!-- Se genera con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 md:gap-10 lg:gap-14">
                 
                 <!-- ===== SIDEBAR ===== -->
-                <div class="w-full lg:w-64 flex-shrink-0">
+                <div class="sidebar-desktop w-full lg:w-64 flex-shrink-0">
                     <h1 class="text-2xl sm:text-3xl md:text-4xl font-light text-gray-900 mb-4 sm:mb-6 tracking-tight">Merch</h1>
                     
-                    <!-- Buscador -->
                     <div class="relative mb-4 sm:mb-6">
                         <input type="text" id="searchInput" placeholder="Buscar producto..." 
-                               class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl input-search text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+                               class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
                         <svg class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-3.5 sm:w-4 h-3.5 sm:h-4 text-gray-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
                     </div>
 
-                    <!-- Categorías -->
                     <div class="mb-4 sm:mb-6">
                         <h4 class="text-[10px] sm:text-[11px] font-medium text-gray-400 uppercase tracking-widest mb-2 sm:mb-3 md:mb-4">Categorías</h4>
                         <ul class="space-y-2 text-sm" id="categoriaList">
@@ -253,24 +603,21 @@
                         </ul>
                     </div>
 
-                    <!-- Filtro de precio -->
                     <div class="mb-4 sm:mb-6">
                         <h4 class="text-[10px] sm:text-[11px] font-medium text-gray-400 uppercase tracking-widest mb-2 sm:mb-3">Precio</h4>
                         <div class="flex items-center gap-2">
                             <input type="number" id="priceMin" placeholder="$ Min" 
-                                   class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl input-search text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+                                   class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
                             <span class="text-gray-300 text-xs sm:text-sm">—</span>
                             <input type="number" id="priceMax" placeholder="$ Max" 
-                                   class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl input-search text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
+                                   class="w-full px-2 sm:px-3 py-2 sm:py-2.5 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-xs sm:text-sm">
                         </div>
                         <button id="applyPriceFilter" class="mt-2 sm:mt-3 w-full py-2 sm:py-2.5 rounded-xl btn-primary text-xs sm:text-sm font-medium transition">
                             Aplicar filtro
                         </button>
                     </div>
 
-                    <!-- ===== LOGIN / REGISTRO CON PERFIL ===== -->
                     <div id="authButtons" class="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-100">
-                        <!-- Usuario logueado -->
                         <div id="userLoggedIn" class="hidden">
                             <div class="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
                                 <img id="userProfilePic" src="" alt="Perfil" class="profile-pic">
@@ -289,19 +636,22 @@
                                 Cerrar sesión
                             </button>
                             <button onclick="abrirPerfil()" 
-                                    class="w-full mt-1.5 sm:mt-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 text-[10px] sm:text-xs font-medium hover:bg-indigo-500/20 transition">
+                                    class="w-full mt-1.5 sm:mt-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gray-100 text-gray-700 text-[10px] sm:text-xs font-medium hover:bg-gray-200 transition">
                                 Editar perfil
+                            </button>
+                            <button onclick="verHistorial()" 
+                                    class="w-full mt-1.5 sm:mt-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gray-900 text-white text-[10px] sm:text-xs font-medium hover:bg-gray-800 transition">
+                                📜 Historial de compras
                             </button>
                         </div>
 
-                        <!-- Usuario no logueado -->
                         <div id="userLoggedOut">
                             <div class="flex gap-2">
-                                <button id="loginBtn" onclick="abrirLogin()" 
-                                        class="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#111827] text-white text-[10px] sm:text-xs font-medium hover:bg-[#1f2937] transition">
+                                <button onclick="abrirLogin()" 
+                                        class="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gray-900 text-white text-[10px] sm:text-xs font-medium hover:bg-gray-800 transition">
                                     Iniciar sesión
                                 </button>
-                                <button id="registerBtn" onclick="abrirRegistro()" 
+                                <button onclick="abrirRegistro()" 
                                         class="flex-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl btn-outline text-gray-700 text-[10px] sm:text-xs font-medium transition">
                                     Registrarse
                                 </button>
@@ -312,7 +662,6 @@
 
                 <!-- ===== PRODUCTOS ===== -->
                 <div class="flex-1">
-                    <!-- Resultados y ordenamiento -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
                         <p class="text-gray-500 text-xs sm:text-sm" id="resultCount">
                             <span class="text-gray-900 font-medium" id="countDisplay">20</span> productos
@@ -328,12 +677,10 @@
                         </div>
                     </div>
 
-                    <!-- Grid de productos -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-5 lg:gap-6" id="productGrid">
-                        <!-- Los productos se generan con JavaScript -->
+                        <!-- Se genera con JavaScript -->
                     </div>
 
-                    <!-- Paginación -->
                     <div class="flex flex-col sm:flex-row items-center justify-between mt-6 sm:mt-8 md:mt-10 pt-4 sm:pt-6 md:pt-8 border-t border-gray-200/60">
                         <p class="text-gray-400 text-[10px] sm:text-xs md:text-sm" id="totalItems">20 artículos</p>
                         <div class="flex items-center gap-1 sm:gap-1.5 mt-2 sm:mt-3 sm:mt-0" id="pagination">
@@ -345,8 +692,8 @@
         </div>
     </section>
 
-    <!-- ========== CARRITO DE COMPRAS FLOTANTE ========== -->
-    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-2xl z-[100] transform translate-x-full transition-transform duration-500 ease-in-out">
+    <!-- ========== CARRITO ========== -->
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white/95 backdrop-blur-xl shadow-2xl z-[100] transform translate-x-full transition-transform duration-500 ease-in-out">
         <div class="flex flex-col h-full">
             <div class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-100">
                 <h2 class="text-lg sm:text-xl font-light text-gray-900">Tu pedido</h2>
@@ -364,7 +711,7 @@
                     <span class="text-gray-600 text-xs sm:text-sm">Total</span>
                     <span id="cartTotal" class="text-lg sm:text-xl font-semibold text-gray-900">$0</span>
                 </div>
-                <button onclick="checkout()" class="w-full py-2.5 sm:py-3 rounded-xl bg-[#111827] text-white text-xs sm:text-sm font-medium hover:bg-[#1f2937] transition shadow-lg shadow-black/10">
+                <button id="checkoutBtn" onclick="checkoutWhatsApp()" class="w-full py-2.5 sm:py-3 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10">
                     Enviar pedido por WhatsApp
                 </button>
                 <p class="text-gray-400 text-[9px] sm:text-[10px] text-center mt-1.5 sm:mt-2">Los pedidos se confirman por WhatsApp</p>
@@ -372,20 +719,20 @@
         </div>
     </div>
 
-    <!-- ========== OVERLAY DEL CARRITO ========== -->
+    <!-- ========== OVERLAY ========== -->
     <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
 
-    <!-- ========== BOTÓN DEL CARRITO ========== -->
-    <button onclick="toggleCart()" id="cartButton" class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#111827] text-white shadow-2xl shadow-black/20 hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center">
+    <!-- ========== BOTÓN CARRITO ========== -->
+    <button onclick="toggleCart()" id="cartButton" class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gray-900 text-white shadow-2xl shadow-black/20 hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center justify-center">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25l-1.5-6.75m12.75 6.75a3 3 0 103 3m-3-3h3m-3 3a3 3 0 103 3" />
         </svg>
-        <span id="cartCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-indigo-500 text-white text-[10px] font-medium flex items-center justify-center">0</span>
+        <span id="cartCountFloat" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gray-700 text-white text-[10px] font-medium flex items-center justify-center">0</span>
     </button>
 
     <!-- ========== MODAL LOGIN ========== -->
     <div id="loginModal" class="fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm flex items-center justify-center hidden">
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 w-full max-w-md mx-4 shadow-2xl">
+        <div class="glass-modal p-6 sm:p-8 w-full max-w-md mx-4">
             <div class="flex justify-between items-center mb-4 sm:mb-6">
                 <h2 class="text-xl sm:text-2xl font-light text-gray-900" id="modalTitle">Iniciar sesión</h2>
                 <button onclick="cerrarModal()" class="text-gray-400 hover:text-gray-600 transition">
@@ -396,25 +743,25 @@
             </div>
             <form id="authForm" onsubmit="return false;">
                 <input type="email" id="authEmail" placeholder="Correo electrónico" 
-                       class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition text-sm sm:text-base mb-2 sm:mb-3">
+                       class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-sm sm:text-base mb-2 sm:mb-3">
                 <input type="password" id="authPassword" placeholder="Contraseña" 
-                       class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none transition text-sm sm:text-base mb-3 sm:mb-4">
-                <button type="submit" id="authSubmitBtn" class="w-full py-2.5 sm:py-3 rounded-xl bg-[#111827] text-white font-medium hover:bg-[#1f2937] transition shadow-lg shadow-black/10 text-sm sm:text-base">
+                       class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-sm sm:text-base mb-3 sm:mb-4">
+                <button type="submit" id="authSubmitBtn" class="w-full py-2.5 sm:py-3 rounded-xl bg-gray-900 text-white font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10 text-sm sm:text-base">
                     Iniciar sesión
                 </button>
             </form>
             <p class="text-center text-gray-400 text-xs sm:text-sm mt-3 sm:mt-4">
                 <span id="authToggleText">¿No tienes cuenta?</span>
-                <a href="#" id="authToggleLink" class="text-indigo-600 hover:text-indigo-500 transition">Regístrate</a>
+                <a href="#" id="authToggleLink" class="text-gray-900 hover:text-gray-700 transition font-medium">Regístrate</a>
             </p>
         </div>
     </div>
 
-    <!-- ========== MODAL PERFIL (Glass) ========== -->
+    <!-- ========== MODAL PERFIL ========== -->
     <div id="perfilModal" class="fixed inset-0 z-[300] bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
-        <div class="glass-modal rounded-2xl sm:rounded-3xl p-6 sm:p-8 w-full max-w-md mx-4 shadow-2xl">
+        <div class="glass-modal p-6 sm:p-8 w-full max-w-md mx-4">
             <div class="flex justify-between items-center mb-4 sm:mb-6">
-                <h2 class="text-xl sm:text-2xl font-light glass-text">Tu perfil</h2>
+                <h2 class="text-xl sm:text-2xl font-light text-gray-900">Tu perfil</h2>
                 <button onclick="cerrarPerfil()" class="text-gray-400 hover:text-gray-600 transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -422,12 +769,11 @@
                 </button>
             </div>
             <form id="perfilForm" onsubmit="return false;">
-                <!-- Foto de perfil -->
                 <div class="flex flex-col items-center mb-4 sm:mb-6">
                     <div class="relative">
-                        <img id="perfilPreview" src="https://ui-avatars.com/api/?name=Usuario&background=4f46e5&color=fff&size=80" alt="Perfil" class="profile-pic-large">
+                        <img id="perfilPreview" src="https://ui-avatars.com/api/?name=Usuario&background=000&color=fff&size=80" alt="Perfil" class="profile-pic-large">
                         <div class="file-input-wrapper absolute bottom-0 right-0">
-                            <button type="button" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center text-[10px] sm:text-xs hover:bg-indigo-600 transition shadow-lg">
+                            <button type="button" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-[10px] sm:text-xs hover:bg-gray-800 transition shadow-lg">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -439,7 +785,6 @@
                     <p class="text-gray-400 text-[8px] sm:text-[10px] mt-1.5 sm:mt-2">Toca el lápiz para cambiar tu foto</p>
                 </div>
 
-                <!-- Campos del perfil -->
                 <div class="space-y-2 sm:space-y-3">
                     <input type="text" id="perfilNombre" placeholder="¿Cómo quieres que te llamen?" 
                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input placeholder-gray-400 focus:outline-none transition text-sm sm:text-base">
@@ -447,14 +792,31 @@
                            class="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl glass-input placeholder-gray-400 focus:outline-none transition text-sm sm:text-base">
                 </div>
 
-                <button type="submit" class="w-full mt-3 sm:mt-4 py-2.5 sm:py-3 rounded-xl bg-[#111827] text-white font-medium hover:bg-[#1f2937] transition shadow-lg shadow-black/10 text-sm sm:text-base">
+                <button type="submit" class="w-full mt-3 sm:mt-4 py-2.5 sm:py-3 rounded-xl bg-gray-900 text-white font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10 text-sm sm:text-base">
                     Guardar perfil
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- ========== FIREBASE AUTH + FIRESTORE ========== -->
+    <!-- ========== MODAL HISTORIAL ========== -->
+    <div id="historialModal" class="fixed inset-0 z-[400] bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
+        <div class="glass-modal p-6 sm:p-8 w-full max-w-2xl mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 sm:mb-6 sticky top-0 bg-white/80 backdrop-blur-sm z-10 py-2">
+                <h2 class="text-xl sm:text-2xl font-light text-gray-900">📜 Historial de compras</h2>
+                <button onclick="cerrarHistorial()" class="text-gray-400 hover:text-gray-600 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="historialContent" class="space-y-4">
+                <p class="text-gray-400 text-sm text-center py-8">Cargando historial...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FIREBASE ========== -->
     <script type="importmap">
         {
             "imports": {
@@ -467,10 +829,9 @@
     </script>
 
     <script type="module">
-        // ========== CONFIGURACIÓN DE FIREBASE ==========
         import { initializeApp } from 'firebase';
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
-        import { getFirestore, doc, setDoc, getDoc, updateDoc } from 'firebase/firestore';
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, query, orderBy, getDocs } from 'firebase/firestore';
         import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
         const firebaseConfig = {
@@ -488,12 +849,12 @@
         const db = getFirestore(app);
         const storage = getStorage(app);
 
-        // ===== VARIABLES GLOBALES =====
         let currentUserData = null;
         let currentUser = null;
+        let carritoData = [];
+        let historialCompras = [];
 
         // ===== FUNCIONES DE AUTENTICACIÓN =====
-
         function registrarUsuario(email, password) {
             createUserWithEmailAndPassword(auth, email, password)
                 .then(async (userCredential) => {
@@ -506,6 +867,16 @@
                         email: email,
                         foto: "",
                         creado: new Date().toISOString()
+                    });
+                    
+                    await setDoc(doc(db, "carritos", user.uid), {
+                        productos: [],
+                        actualizado: new Date().toISOString()
+                    });
+                    
+                    await setDoc(doc(db, "compras", user.uid), {
+                        uid: user.uid,
+                        ultimaCompra: new Date().toISOString()
                     });
                     
                     console.log('✅ Usuario registrado:', user.email);
@@ -526,8 +897,6 @@
                     const user = userCredential.user;
                     console.log('✅ Sesión iniciada:', user.email);
                     alert('✅ ¡Bienvenido de vuelta!');
-                    // Limpiar carrito al iniciar sesión (carga desde localStorage)
-                    cargarCarritoDesdeLocal();
                     location.reload();
                 })
                 .catch((error) => {
@@ -540,12 +909,12 @@
             signOut(auth)
                 .then(() => {
                     console.log('✅ Sesión cerrada');
-                    // Limpiar carrito al cerrar sesión
                     localStorage.removeItem('cart');
                     document.getElementById('cartCount').textContent = '0';
+                    document.getElementById('cartCountFloat').textContent = '0';
                     document.getElementById('cartItems').innerHTML = `<p class="text-gray-400 text-sm text-center py-8">Tu carrito está vacío</p>`;
                     document.getElementById('cartTotal').textContent = '$0';
-                    alert('✅ Sesión cerrada correctamente');
+                    carritoData = [];
                     location.reload();
                 })
                 .catch((error) => {
@@ -553,43 +922,317 @@
                 });
         }
 
-        // ===== CARGAR CARRITO DESDE LOCALSTORAGE =====
-        function cargarCarritoDesdeLocal() {
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            if (cart.length > 0) {
-                // Actualizar UI del carrito
-                const count = cart.reduce((sum, item) => sum + (item.cantidad || 1), 0);
-                document.getElementById('cartCount').textContent = count;
+        // ===== CARGAR CARRITO DESDE FIRESTORE =====
+        async function cargarCarritoDesdeFirestore(uid) {
+            try {
+                const docRef = doc(db, "carritos", uid);
+                const docSnap = await getDoc(docRef);
                 
-                const itemsContainer = document.getElementById('cartItems');
-                const totalEl = document.getElementById('cartTotal');
-                
-                itemsContainer.innerHTML = cart.map(item => `
-                    <div class="cart-item flex items-center gap-3 sm:gap-4 py-2 sm:py-3 border-b border-gray-50">
-                        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                            <img src="./IMAGES/${item.imagen}" alt="${item.nombre}" class="w-8 h-8 sm:w-12 sm:h-12 object-contain">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-gray-900 text-xs sm:text-sm font-medium truncate">${item.nombre}</p>
-                            <p class="text-gray-400 text-[10px] sm:text-xs">$${item.precio} x ${item.cantidad || 1}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 sm:gap-2">
-                            <span class="text-gray-900 font-semibold text-xs sm:text-sm">$${(item.precio * (item.cantidad || 1))}</span>
-                            <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
-                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-                
-                const total = cart.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
-                totalEl.textContent = `$${total}`;
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    carritoData = data.productos || [];
+                    console.log('📦 Carrito cargado:', carritoData);
+                    actualizarUIcarrito();
+                    return carritoData;
+                } else {
+                    await setDoc(doc(db, "carritos", uid), {
+                        productos: [],
+                        actualizado: new Date().toISOString()
+                    });
+                    carritoData = [];
+                    return [];
+                }
+            } catch (error) {
+                console.error('❌ Error al cargar carrito:', error);
+                return [];
             }
         }
 
-        // ===== CARGAR DATOS DEL USUARIO DESDE FIRESTORE =====
+        // ===== GUARDAR CARRITO EN FIRESTORE =====
+        async function guardarCarritoEnFirestore(uid, productos) {
+            try {
+                await setDoc(doc(db, "carritos", uid), {
+                    productos: productos,
+                    actualizado: new Date().toISOString()
+                });
+                console.log('💾 Carrito guardado en Firestore');
+            } catch (error) {
+                console.error('❌ Error al guardar carrito:', error);
+            }
+        }
+
+        // ===== CARGAR HISTORIAL =====
+async function cargarHistorial(uid) {
+    try {
+        // Asegurar que el documento padre existe
+        await setDoc(doc(db, "compras", uid), {
+            uid: uid,
+            ultimaCompra: new Date().toISOString()
+        }, { merge: true });
+        
+        const q = query(
+            collection(db, "compras", uid, "items"),
+            orderBy("fecha", "desc")
+        );
+        const querySnapshot = await getDocs(q);
+        historialCompras = [];
+        
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            historialCompras.push({ id: doc.id, ...data });
+        });
+        
+        console.log('📜 Historial cargado:', historialCompras.length, 'compras');
+        return historialCompras;
+    } catch (error) {
+        console.error('❌ Error al cargar historial:', error);
+        return [];
+    }
+}
+
+        // ===== ACTUALIZAR UI CARRITO =====
+        function actualizarUIcarrito() {
+            const count = carritoData.reduce((sum, item) => sum + (item.cantidad || 1), 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartCountFloat').textContent = count;
+            
+            const itemsContainer = document.getElementById('cartItems');
+            const totalEl = document.getElementById('cartTotal');
+            
+            if (carritoData.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-gray-400 text-xs sm:text-sm text-center py-6 sm:py-8">Tu carrito está vacío</p>`;
+                totalEl.textContent = '$0';
+                return;
+            }
+            
+            itemsContainer.innerHTML = carritoData.map(item => `
+                <div class="cart-item flex items-center gap-3 sm:gap-4 py-2 sm:py-3 border-b border-gray-50">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                        <img src="./IMAGES/${item.imagen}" alt="${item.nombre}" class="w-8 h-8 sm:w-12 sm:h-12 object-contain">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-gray-900 text-xs sm:text-sm font-medium truncate">${item.nombre}</p>
+                        <p class="text-gray-400 text-[10px] sm:text-xs">$${item.precio} x ${item.cantidad || 1}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-gray-900 font-semibold text-xs sm:text-sm">$${(item.precio * (item.cantidad || 1))}</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = carritoData.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
+            totalEl.textContent = `$${total}`;
+        }
+
+        // ===== FUNCIONES GLOBALES PARA EL CARRITO =====
+        window.addToCart = function(id) {
+            const producto = window.productos.find(p => p.id === id);
+            if (!producto) return;
+            
+            const existing = carritoData.find(item => item.id === id);
+            if (existing) {
+                existing.cantidad = (existing.cantidad || 1) + 1;
+            } else {
+                carritoData.push({ ...producto, cantidad: 1 });
+            }
+            
+            if (currentUser) {
+                guardarCarritoEnFirestore(currentUser.uid, carritoData);
+            } else {
+                localStorage.setItem('cart', JSON.stringify(carritoData));
+            }
+            
+            actualizarUIcarrito();
+            
+            const btn = document.querySelector(`[data-product-id="${id}"]`);
+            if (btn) {
+                btn.textContent = '✓ Añadido';
+                btn.classList.remove('btn-outline');
+                btn.classList.add('bg-gray-900', 'text-white', 'border-gray-900');
+                setTimeout(() => {
+                    btn.textContent = 'Añadir';
+                    btn.classList.add('btn-outline');
+                    btn.classList.remove('bg-gray-900', 'text-white', 'border-gray-900');
+                }, 1500);
+            }
+        };
+
+        window.removeFromCart = function(id) {
+            carritoData = carritoData.filter(item => item.id !== id);
+            
+            if (currentUser) {
+                guardarCarritoEnFirestore(currentUser.uid, carritoData);
+            } else {
+                localStorage.setItem('cart', JSON.stringify(carritoData));
+            }
+            
+            actualizarUIcarrito();
+        };
+
+        window.toggleCart = function() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('cart-sidebar-open');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('cart-sidebar-open') ? 'hidden' : 'auto';
+        };
+
+// ===== CHECKOUT: Guarda pedido y abre WhatsApp =====
+window.checkoutWhatsApp = async function() {
+    if (carritoData.length === 0) {
+        alert('Tu carrito está vacío');
+        return;
+    }
+    
+    if (!currentUser) {
+        alert('⚠️ Inicia sesión para realizar tu pedido');
+        window.abrirLogin();
+        return;
+    }
+    
+    const total = carritoData.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
+    
+    // ===== PASO 1: Guardar pedido =====
+    let pedidoGuardado = false;
+    try {
+        const pedidoRef = collection(db, "pedidos");
+        await addDoc(pedidoRef, {
+            usuarioId: currentUser.uid,
+            nombreUsuario: currentUserData?.nombre || 'Usuario',
+            email: currentUser.email,
+            productos: carritoData.map(item => ({
+                id: item.id,
+                nombre: item.nombre,
+                precio: item.precio,
+                cantidad: item.cantidad || 1,
+                imagen: item.imagen
+            })),
+            total: total,
+            fecha: new Date().toISOString(),
+            estado: "pendiente",
+            fechaConfirmacion: null
+        });
+        pedidoGuardado = true;
+        console.log('✅ Pedido guardado como pendiente');
+    } catch (error) {
+        console.error('❌ Error al guardar pedido:', error);
+        alert('❌ Error al guardar el pedido. Intenta de nuevo.');
+        return;
+    }
+    
+    if (!pedidoGuardado) return;
+    
+    // ===== PASO 2: Abrir WhatsApp =====
+    let mensaje = '🛒 *Nuevo pedido EJL Merch*\n\n';
+    let totalMsg = 0;
+    
+    carritoData.forEach((item, index) => {
+        const subtotal = item.precio * (item.cantidad || 1);
+        mensaje += `${index + 1}. ${item.nombre} x${item.cantidad || 1} = $${subtotal}\n`;
+        totalMsg += subtotal;
+    });
+    
+    mensaje += `\n━━━━━━━━━━━━━━━━━━\n`;
+    mensaje += `💰 *Total: $${totalMsg}*\n\n`;
+    mensaje += `👤 *Cliente:* ${currentUserData?.nombre || 'Usuario'}\n`;
+    mensaje += `📧 *Email:* ${currentUser.email}\n\n`;
+    mensaje += `📦 *¿Cómo quieres recibir tu pedido?*\n`;
+    mensaje += `(Envío o recoger en iglesia)\n\n`;
+    mensaje += `📱 *Déjanos tu teléfono:*\n\n`;
+    mensaje += `_Este mensaje es automático. Un líder te contactará para confirmar._`;
+    
+    const url = `https://wa.me/527712077884?text=${encodeURIComponent(mensaje)}`;
+    
+    // Intentar abrir WhatsApp
+    try {
+        const newWindow = window.open(url, '_blank');
+        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+            // Si el navegador bloquea la ventana emergente, usar un enlace directo
+            window.location.href = url;
+        }
+    } catch (error) {
+        console.error('❌ Error al abrir WhatsApp:', error);
+        // Fallback: copiar el enlace al portapapeles
+        navigator.clipboard.writeText(url).then(() => {
+            alert('✅ Enlace de WhatsApp copiado al portapapeles. Pega el enlace en tu navegador.');
+        });
+    }
+    
+    // ===== PASO 3: Limpiar carrito =====
+    carritoData = [];
+    actualizarUIcarrito();
+    if (window.filterProducts) {
+        window.filterProducts();
+    }
+    
+    alert('✅ Pedido enviado. Un líder te contactará para confirmar.');
+};
+
+window.verHistorial = async function() {
+    if (!currentUser) {
+        alert('⚠️ Inicia sesión para ver tu historial de compras');
+        window.abrirLogin();
+        return;
+    }
+    
+    // ===== SIEMPRE RECARGAR EL HISTORIAL =====
+    await cargarHistorial(currentUser.uid);
+    console.log('🔄 Historial recargado');
+    
+    const modal = document.getElementById('historialModal');
+    const content = document.getElementById('historialContent');
+    
+    if (!modal) return;
+    
+    if (historialCompras.length === 0) {
+        content.innerHTML = `
+            <div class="text-center py-8">
+                <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                </svg>
+                <p class="text-gray-500 text-lg font-light">Aún no tienes compras</p>
+                <p class="text-gray-400 text-sm">¡Explora la tienda y haz tu primer pedido!</p>
+            </div>
+        `;
+    } else {
+        content.innerHTML = historialCompras.map(compra => `
+            <div class="glass p-4 rounded-xl border border-gray-100/50">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <p class="text-gray-900 font-medium text-sm">${new Date(compra.fecha).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+                        <p class="text-gray-500 text-xs">${new Date(compra.fecha).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}</p>
+                    </div>
+                    <span class="text-gray-900 font-bold text-lg">$${compra.total}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-1">
+                    ${compra.productos.map(p => `
+                        <span class="text-[10px] bg-gray-100 px-2 py-0.5 rounded-full text-gray-600">${p.nombre} ×${p.cantidad || 1}</span>
+                    `).join('')}
+                </div>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-[10px] text-emerald-600 font-medium">Completada</span>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    modal.classList.remove('hidden');
+};
+
+    window.cerrarHistorial = function() {
+    const modal = document.getElementById('historialModal');
+    if (modal) {
+        modal.classList.add('hidden');
+    }
+};
+
+        // ===== CARGAR PERFIL USUARIO =====
         async function cargarPerfilUsuario(user) {
             try {
                 const docRef = doc(db, "usuarios", user.uid);
@@ -601,14 +1244,22 @@
                     
                     const userLoggedIn = document.getElementById('userLoggedIn');
                     const userLoggedOut = document.getElementById('userLoggedOut');
+                    const userLoggedInMobile = document.getElementById('userLoggedInMobile');
+                    const userLoggedOutMobile = document.getElementById('userLoggedOutMobile');
+                    
                     userLoggedIn.classList.remove('hidden');
                     userLoggedOut.classList.add('hidden');
+                    userLoggedInMobile.classList.remove('hidden');
+                    userLoggedOutMobile.classList.add('hidden');
                     
                     const nombre = currentUserData.nombre || 'Usuario';
+                    
                     document.getElementById('userDisplayName').textContent = nombre;
                     document.getElementById('userDisplayEmail').textContent = user.email;
                     
-                    // Mostrar saludo solo si tiene nombre completo
+                    document.getElementById('userDisplayNameMobile').textContent = nombre;
+                    document.getElementById('userDisplayEmailMobile').textContent = user.email;
+                    
                     if (currentUserData.nombre && currentUserData.nombre.trim() !== '') {
                         document.getElementById('saludoContainer').classList.remove('hidden');
                         document.getElementById('saludoNombre').textContent = currentUserData.nombre;
@@ -616,16 +1267,17 @@
                         document.getElementById('saludoContainer').classList.add('hidden');
                     }
                     
-                    if (currentUserData.foto && currentUserData.foto.startsWith('http')) {
-                        document.getElementById('userProfilePic').src = currentUserData.foto;
-                    } else {
-                        document.getElementById('userProfilePic').src = `https://ui-avatars.com/api/?name=${nombre}&background=4f46e5&color=fff&size=40`;
+                    const fotoUrl = currentUserData.foto && currentUserData.foto.startsWith('http') ? currentUserData.foto : `https://ui-avatars.com/api/?name=${nombre}&background=000&color=fff&size=40`;
+                    document.getElementById('userProfilePic').src = fotoUrl;
+                    document.getElementById('userProfilePicMobile').src = fotoUrl;
+                    
+                    await cargarCarritoDesdeFirestore(user.uid);
+                    await cargarHistorial(user.uid);
+                    
+                    if (window.filterProducts) {
+                        window.filterProducts();
                     }
                     
-                    // Cargar carrito desde localStorage
-                    cargarCarritoDesdeLocal();
-                    
-                    // Si no tiene nombre, pedir que complete
                     if (!currentUserData.nombre || currentUserData.nombre.trim() === '') {
                         setTimeout(() => {
                             cargarPerfilParaEditar(user);
@@ -640,6 +1292,17 @@
                         foto: "",
                         creado: new Date().toISOString()
                     });
+                    
+                    await setDoc(doc(db, "carritos", user.uid), {
+                        productos: [],
+                        actualizado: new Date().toISOString()
+                    });
+                    
+                    await setDoc(doc(db, "compras", user.uid), {
+                        uid: user.uid,
+                        ultimaCompra: new Date().toISOString()
+                    });
+                    
                     cargarPerfilUsuario(user);
                 }
             } catch (error) {
@@ -647,7 +1310,7 @@
             }
         }
 
-        // ===== CARGAR PERFIL PARA EDITAR =====
+        // ===== PERFIL =====
         async function cargarPerfilParaEditar(user) {
             try {
                 const docRef = doc(db, "usuarios", user.uid);
@@ -661,7 +1324,7 @@
                     if (data.foto && data.foto.startsWith('http')) {
                         document.getElementById('perfilPreview').src = data.foto;
                     } else {
-                        document.getElementById('perfilPreview').src = `https://ui-avatars.com/api/?name=${data.nombre || 'Usuario'}&background=4f46e5&color=fff&size=80`;
+                        document.getElementById('perfilPreview').src = `https://ui-avatars.com/api/?name=${data.nombre || 'Usuario'}&background=000&color=fff&size=80`;
                     }
                 }
             } catch (error) {
@@ -669,8 +1332,7 @@
             }
         }
 
-        // ===== GUARDAR PERFIL =====
-        async function guardarPerfil() {
+        window.guardarPerfil = async function() {
             if (!currentUser) return;
             
             const nombre = document.getElementById('perfilNombre').value.trim();
@@ -688,6 +1350,7 @@
                 });
                 
                 document.getElementById('userDisplayName').textContent = nombre;
+                document.getElementById('userDisplayNameMobile').textContent = nombre;
                 document.getElementById('saludoContainer').classList.remove('hidden');
                 document.getElementById('saludoNombre').textContent = nombre;
                 
@@ -698,9 +1361,8 @@
                 console.error('❌ Error:', error);
                 alert('❌ Error al guardar perfil: ' + error.message);
             }
-        }
+        };
 
-        // ===== SUBIR FOTO DE PERFIL =====
         async function subirFotoPerfil(file) {
             if (!currentUser) return;
             
@@ -715,6 +1377,7 @@
                 
                 document.getElementById('perfilPreview').src = url;
                 document.getElementById('userProfilePic').src = url;
+                document.getElementById('userProfilePicMobile').src = url;
                 
                 alert('✅ Foto de perfil actualizada');
             } catch (error) {
@@ -723,7 +1386,7 @@
             }
         }
 
-        // ===== ESTADO DE AUTENTICACIÓN =====
+        // ===== AUTH STATE =====
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 currentUser = user;
@@ -734,35 +1397,18 @@
                 console.log('👤 Usuario no autenticado');
                 document.getElementById('userLoggedIn').classList.add('hidden');
                 document.getElementById('userLoggedOut').classList.remove('hidden');
-                // Limpiar carrito al cerrar sesión
-                localStorage.removeItem('cart');
+                document.getElementById('userLoggedInMobile').classList.add('hidden');
+                document.getElementById('userLoggedOutMobile').classList.remove('hidden');
+                
+                const cartLocal = JSON.parse(localStorage.getItem('cart')) || [];
+                if (cartLocal.length > 0) {
+                    carritoData = cartLocal;
+                    actualizarUIcarrito();
+                }
             }
         });
 
-        // ===== EXPONER FUNCIONES AL HTML =====
-        window.registrarUsuario = registrarUsuario;
-        window.iniciarSesion = iniciarSesion;
-        window.cerrarSesion = cerrarSesion;
-        window.guardarPerfil = guardarPerfil;
-        window.abrirPerfil = function() {
-            if (currentUser) {
-                cargarPerfilParaEditar(currentUser);
-                document.getElementById('perfilModal').classList.remove('hidden');
-            }
-        };
-        window.cerrarPerfil = function() {
-            document.getElementById('perfilModal').classList.add('hidden');
-        };
-        window.removeFromCart = function(id) {
-            let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            cart = cart.filter(item => item.id !== id);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            cargarCarritoDesdeLocal();
-        };
-
-        console.log('✅ Firebase Auth + Firestore + Storage configurado correctamente');
-
-        // ========== MODAL LOGIN ==========
+        // ===== MODAL LOGIN =====
         let isLoginMode = true;
 
         window.abrirLogin = function() {
@@ -816,7 +1462,6 @@
             }
         });
 
-        // ===== SUBIR FOTO DE PERFIL =====
         document.getElementById('fotoPerfilInput').addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
@@ -824,164 +1469,63 @@
             }
         });
 
-        // ===== GUARDAR PERFIL =====
         document.getElementById('perfilForm').addEventListener('submit', function(e) {
             e.preventDefault();
             window.guardarPerfil();
         });
+
+        // ===== EXPONER FUNCIONES =====
+        window.iniciarSesion = iniciarSesion;
+        window.registrarUsuario = registrarUsuario;
+        window.cerrarSesion = cerrarSesion;
+        window.abrirLogin = abrirLogin;
+        window.abrirRegistro = abrirRegistro;
+        window.cerrarModal = cerrarModal;
+        window.abrirPerfil = abrirPerfil;
+        window.cerrarPerfil = cerrarPerfil;
+        window.guardarPerfil = guardarPerfil;
+        window.verHistorial = verHistorial;
+        window.cerrarHistorial = cerrarHistorial;
+
+        window.carritoData = carritoData;
+        window.actualizarUIcarrito = actualizarUIcarrito;
     </script>
 
     <!-- ========== TIENDA JAVASCRIPT ========== -->
     <script>
-        // ========== DATOS DE PRODUCTOS (20 productos) ==========
+        // ========== PRODUCTOS ==========
         const productos = [
-            // Playeras (5)
-            { id: 1, nombre: "Playera En la tierra", categoria: "playeras", precio: 549, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo", destacado: false },
-            { id: 2, nombre: "Playera Padre Nuestro", categoria: "playeras", precio: 549, stock: true, imagen: "playera2.jpg", etiqueta: null, destacado: false },
-            { id: 3, nombre: "Playera EJL Classic", categoria: "playeras", precio: 499, stock: true, imagen: "playera3.jpg", etiqueta: "Oferta", destacado: false },
-            { id: 4, nombre: "Playera Corazón de Fuego", categoria: "playeras", precio: 599, stock: true, imagen: "playera1.jpg", etiqueta: null, destacado: false },
-            { id: 5, nombre: "Playera Generación EJL", categoria: "playeras", precio: 529, stock: false, imagen: "playera2.jpg", etiqueta: "Agotado", destacado: false },
-            
-            // Sudaderas (5)
-            { id: 6, nombre: "Sudadera Padre Nuestro", categoria: "sudaderas", precio: 899, stock: true, imagen: "playera1.jpg", etiqueta: null, destacado: false },
-            { id: 7, nombre: "Sudadera EJL Special", categoria: "sudaderas", precio: 650, stock: true, imagen: "playera2.jpg", etiqueta: "Destacado", destacado: true },
-            { id: 8, nombre: "Sudadera Corazón de Fuego", categoria: "sudaderas", precio: 799, stock: true, imagen: "playera3.jpg", etiqueta: null, destacado: false },
-            { id: 9, nombre: "Sudadera Generación EJL", categoria: "sudaderas", precio: 749, stock: false, imagen: "playera1.jpg", etiqueta: "Agotado", destacado: false },
-            { id: 10, nombre: "Sudadera Amigos por Siempre", categoria: "sudaderas", precio: 829, stock: true, imagen: "playera2.jpg", etiqueta: null, destacado: false },
-            
-            // Gorras (5)
-            { id: 11, nombre: "Gorra EJL", categoria: "gorras", precio: 280, stock: true, imagen: "playera3.jpg", etiqueta: null, destacado: false },
-            { id: 12, nombre: "Gorra Casa de Oración", categoria: "gorras", precio: 299, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo", destacado: false },
-            { id: 13, nombre: "Gorra Fuego y Gloria", categoria: "gorras", precio: 320, stock: false, imagen: "playera2.jpg", etiqueta: "Agotado", destacado: false },
-            { id: 14, nombre: "Gorra EJL Classic", categoria: "gorras", precio: 259, stock: true, imagen: "playera3.jpg", etiqueta: null, destacado: false },
-            { id: 15, nombre: "Gorra Corazón de Fuego", categoria: "gorras", precio: 299, stock: true, imagen: "playera1.jpg", etiqueta: null, destacado: false },
-            
-            // Accesorios (5)
-            { id: 16, nombre: "Pulsera EJL", categoria: "accesorios", precio: 120, stock: true, imagen: "playera2.jpg", etiqueta: null, destacado: false },
-            { id: 17, nombre: "Llavero Casa de Oración", categoria: "accesorios", precio: 80, stock: true, imagen: "playera3.jpg", etiqueta: null, destacado: false },
-            { id: 18, nombre: "Taza EJL", categoria: "accesorios", precio: 180, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo", destacado: false },
-            { id: 19, nombre: "Libreta EJL", categoria: "accesorios", precio: 150, stock: true, imagen: "playera2.jpg", etiqueta: null, destacado: false },
-            { id: 20, nombre: "Mochila EJL", categoria: "accesorios", precio: 450, stock: false, imagen: "playera3.jpg", etiqueta: "Agotado", destacado: false },
+            { id: 1, nombre: "Playera Dios nos capitaneará", categoria: "playeras", precio: 549, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo" },
+            { id: 2, nombre: "Playera Jesus", categoria: "playeras", precio: 549, stock: true, imagen: "playera2.jpg", etiqueta: null },
+            { id: 3, nombre: "Playera Great is your FAITHFULNESS", categoria: "playeras", precio: 499, stock: true, imagen: "playera3.jpg", etiqueta: "Oferta" },
+            { id: 4, nombre: "Playera The Lord", categoria: "playeras", precio: 599, stock: true, imagen: "playera4.jpg", etiqueta: null },
+            { id: 5, nombre: "Playera Amigos por Siempre", categoria: "playeras", precio: 529, stock: true, imagen: "playera5.jpg", etiqueta: null },
+            { id: 6, nombre: "Sudadera Jesus", categoria: "sudaderas", precio: 899, stock: true, imagen: "sudadera1.jpg", etiqueta: null },
+            { id: 7, nombre: "Sudadera Great is your FAITHFULNESS", categoria: "sudaderas", precio: 650, stock: true, imagen: "sudadera2.jpg", etiqueta: "Destacado" },
+            { id: 8, nombre: "Sudadera The Lord", categoria: "sudaderas", precio: 799, stock: true, imagen: "sudadera3.jpg", etiqueta: null },
+            { id: 9, nombre: "Sudadera Amigos por Siempre", categoria: "sudaderas", precio: 749, stock: true, imagen: "sudadera4.jpg", etiqueta: null },
+            { id: 10, nombre: "Sudadera Dios nos capitanearáe", categoria: "sudaderas", precio: 829, stock: true, imagen: "sudadera5.jpg", etiqueta: null },
+            { id: 11, nombre: "Gorra The Lord", categoria: "gorras", precio: 280, stock: true, imagen: "gorra1.jpg", etiqueta: null },
+            { id: 12, nombre: "Gorra Jesus", categoria: "gorras", precio: 299, stock: true, imagen: "gorra2.jpg", etiqueta: "Nuevo" },
+            { id: 13, nombre: "Gorra Great is your FAITHFULNESS", categoria: "gorras", precio: 320, stock: true, imagen: "gorra3.jpg", etiqueta: null },
+            { id: 14, nombre: "Gorra Dios nos capitaneará", categoria: "gorras", precio: 259, stock: true, imagen: "gorra4.jpg", etiqueta: null },
+            { id: 15, nombre: "Gorra Amigos por Siempre", categoria: "gorras", precio: 299, stock: true, imagen: "gorra5.jpg", etiqueta: null },
+            { id: 16, nombre: "Pulsera EJL", categoria: "accesorios", precio: 120, stock: true, imagen: "accesorio3.jpg", etiqueta: null },
+            { id: 17, nombre: "Bolsa EJL", categoria: "accesorios", precio: 80, stock: true, imagen: "accesorio2.jpg", etiqueta: null },
+            { id: 18, nombre: "Taza EJL", categoria: "accesorios", precio: 180, stock: true, imagen: "accesorio1.jpg", etiqueta: "Nuevo" },
+            { id: 19, nombre: "Libreta EJL", categoria: "accesorios", precio: 150, stock: true, imagen: "accesorio4.jpg", etiqueta: null },
+            { id: 20, nombre: "Mochila EJL", categoria: "accesorios", precio: 450, stock: true, imagen: "accesorio5.jpg", etiqueta: null },
         ];
 
         let currentPage = 1;
         const itemsPerPage = 4;
         let filteredProducts = [...productos];
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
 
-        // ========== FUNCIONES DEL CARRITO ==========
-        function addToCart(id) {
-            const producto = productos.find(p => p.id === id);
-            if (!producto) return;
-            
-            const existing = cart.find(item => item.id === id);
-            if (existing) {
-                existing.cantidad = (existing.cantidad || 1) + 1;
-            } else {
-                cart.push({ ...producto, cantidad: 1 });
-            }
-            
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-            
-            const btn = document.querySelector(`[data-product-id="${id}"]`);
-            if (btn) {
-                btn.textContent = '✓ Añadido';
-                btn.classList.remove('btn-outline');
-                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
-                setTimeout(() => {
-                    btn.textContent = 'Añadir';
-                    btn.classList.add('btn-outline');
-                    btn.classList.remove('bg-emerald-500', 'text-white', 'border-emerald-500');
-                }, 1500);
-            }
-        }
+        window.productos = productos;
 
-        function removeFromCart(id) {
-            cart = cart.filter(item => item.id !== id);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const count = cart.reduce((sum, item) => sum + (item.cantidad || 1), 0);
-            document.getElementById('cartCount').textContent = count;
-            
-            const itemsContainer = document.getElementById('cartItems');
-            const totalEl = document.getElementById('cartTotal');
-            
-            if (cart.length === 0) {
-                itemsContainer.innerHTML = `<p class="text-gray-400 text-xs sm:text-sm text-center py-6 sm:py-8">Tu carrito está vacío</p>`;
-                totalEl.textContent = '$0';
-                return;
-            }
-            
-            itemsContainer.innerHTML = cart.map(item => `
-                <div class="cart-item flex items-center gap-3 sm:gap-4 py-2 sm:py-3 border-b border-gray-50">
-                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                        <img src="./IMAGES/${item.imagen}" alt="${item.nombre}" class="w-8 h-8 sm:w-12 sm:h-12 object-contain">
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-gray-900 text-xs sm:text-sm font-medium truncate">${item.nombre}</p>
-                        <p class="text-gray-400 text-[10px] sm:text-xs">$${item.precio} x ${item.cantidad || 1}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 sm:gap-2">
-                        <span class="text-gray-900 font-semibold text-xs sm:text-sm">$${(item.precio * (item.cantidad || 1))}</span>
-                        <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            
-            const total = cart.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
-            totalEl.textContent = `$${total}`;
-        }
-
-        function toggleCart() {
-            const sidebar = document.getElementById('cartSidebar');
-            const overlay = document.getElementById('cartOverlay');
-            sidebar.classList.toggle('cart-sidebar-open');
-            overlay.classList.toggle('active');
-            document.body.style.overflow = sidebar.classList.contains('cart-sidebar-open') ? 'hidden' : 'auto';
-        }
-
-        function checkout() {
-            if (cart.length === 0) {
-                alert('Tu carrito está vacío');
-                return;
-            }
-            
-            let mensaje = '🛒 *Nuevo pedido EJL Merch*\n\n';
-            let total = 0;
-            
-            cart.forEach((item, index) => {
-                const subtotal = item.precio * (item.cantidad || 1);
-                mensaje += `${index + 1}. ${item.nombre} x${item.cantidad || 1} = $${subtotal}\n`;
-                total += subtotal;
-            });
-            
-            mensaje += `\n━━━━━━━━━━━━━━━━━━\n`;
-            mensaje += `💰 *Total: $${total}*\n\n`;
-            mensaje += `📦 *¿Cómo quieres recibir tu pedido?*\n`;
-            mensaje += `(Envío o recoger en iglesia)\n\n`;
-            mensaje += `📱 *Déjanos tu teléfono:*\n\n`;
-            mensaje += `_Este mensaje es automático. Un líder te contactará para confirmar._`;
-            
-            const url = `https://wa.me/527712077884?text=${encodeURIComponent(mensaje)}`;
-            window.open(url, '_blank');
-        }
-
-        // ========== FUNCIONES DE LA TIENDA ==========
+        // ===== FUNCIONES DE LA TIENDA =====
         function getCategoriaLabel(cat) {
-            const labels = {
-                'playeras': 'Playeras',
-                'sudaderas': 'Sudaderas',
-                'gorras': 'Gorras',
-                'accesorios': 'Accesorios'
-            };
+            const labels = { 'playeras': 'Playeras', 'sudaderas': 'Sudaderas', 'gorras': 'Gorras', 'accesorios': 'Accesorios' };
             return labels[cat] || cat;
         }
 
@@ -989,8 +1533,7 @@
             const styles = {
                 'Nuevo': { bg: 'bg-emerald-500/10', text: 'text-emerald-600', border: 'border-emerald-200' },
                 'Oferta': { bg: 'bg-amber-500/10', text: 'text-amber-600', border: 'border-amber-200' },
-                'Agotado': { bg: 'bg-gray-500/10', text: 'text-gray-500', border: 'border-gray-200' },
-                'Destacado': { bg: 'bg-indigo-500/10', text: 'text-indigo-600', border: 'border-indigo-200' }
+                'Destacado': { bg: 'bg-gray-200/50', text: 'text-gray-700', border: 'border-gray-200' }
             };
             return styles[etiqueta] || { bg: 'bg-gray-100', text: 'text-gray-500', border: 'border-gray-200' };
         }
@@ -1019,16 +1562,17 @@
                 return `
                 <div class="product-card bg-white rounded-xl sm:rounded-2xl border border-gray-100/80 overflow-hidden shadow-sm relative">
                     ${p.etiqueta ? `
-                        <span class="absolute top-2 sm:top-3 md:top-4 right-2 sm:right-3 md:right-4 z-10 text-[9px] sm:text-[10px] font-medium px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 rounded-full ${etiqStyle.bg} ${etiqStyle.text} border ${etiqStyle.border}">
+                        <span class="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 z-10 text-[9px] sm:text-[10px] font-medium px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 rounded-full ${etiqStyle.bg} ${etiqStyle.text} border ${etiqStyle.border}">
                             ${p.etiqueta}
                         </span>
                     ` : ''}
                     <div class="relative h-48 sm:h-52 md:h-56 bg-[#f8f9fa] overflow-hidden">
                         <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="absolute w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 bg-indigo-50/40 rounded-full blur-2xl -top-20 -right-20 glow"></div>
-                            <div class="absolute w-32 sm:w-36 md:w-40 h-32 sm:h-36 md:h-40 bg-purple-50/30 rounded-full blur-2xl -bottom-10 -left-10 glow"></div>
+                            <div class="absolute w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 bg-gray-100/40 rounded-full blur-2xl -top-20 -right-20 glow"></div>
+                            <div class="absolute w-32 sm:w-36 md:w-40 h-32 sm:h-36 md:h-40 bg-gray-200/30 rounded-full blur-2xl -bottom-10 -left-10 glow"></div>
                             <img src="./IMAGES/${p.imagen}" alt="${p.nombre}" 
-                                 class="h-28 sm:h-32 md:h-40 object-contain relative z-10 image-wrapper drop-shadow-lg">
+                                 class="h-28 sm:h-32 md:h-40 object-contain relative z-10 image-wrapper drop-shadow-lg"
+                                 onerror="this.src='./IMAGES/logo.png'">
                         </div>
                     </div>
                     <div class="p-3 sm:p-4 md:p-5">
@@ -1043,11 +1587,11 @@
                         </div>
                         <div class="mt-2 sm:mt-3 md:mt-4 flex items-center justify-between">
                             <div class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full ${p.stock ? 'bg-emerald-400' : 'bg-gray-300'}"></span>
-                                <span class="${p.stock ? 'text-emerald-600' : 'text-gray-400'} text-[10px] sm:text-xs font-medium">${p.stock ? 'Disponible' : 'Agotado'}</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                <span class="text-emerald-600 text-[10px] sm:text-xs font-medium">Disponible</span>
                             </div>
-                            <button data-product-id="${p.id}" class="px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-xl btn-outline text-gray-700 text-[10px] sm:text-xs font-medium transition ${!p.stock ? 'opacity-50 cursor-not-allowed' : ''}" ${!p.stock ? 'disabled' : ''}>
-                                ${p.stock ? 'Añadir' : 'Agotado'}
+                            <button data-product-id="${p.id}" class="px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-xl btn-outline text-gray-700 text-[10px] sm:text-xs font-medium transition">
+                                Añadir
                             </button>
                         </div>
                     </div>
@@ -1062,7 +1606,9 @@
                 btn.addEventListener('click', function(e) {
                     e.stopPropagation();
                     const id = parseInt(this.dataset.productId);
-                    addToCart(id);
+                    if (window.addToCart) {
+                        window.addToCart(id);
+                    }
                 });
             });
         }
@@ -1113,13 +1659,16 @@
 
         function filterProducts() {
             const search = document.getElementById('searchInput').value.toLowerCase().trim();
+            const searchMobile = document.getElementById('searchInputMobile')?.value.toLowerCase().trim() || '';
+            const searchCombined = search || searchMobile;
+            
             const categoria = document.querySelector('#categoriaList a.active')?.dataset.categoria || 'todos';
-            const minPrice = parseFloat(document.getElementById('priceMin').value) || 0;
-            const maxPrice = parseFloat(document.getElementById('priceMax').value) || Infinity;
+            const minPrice = parseFloat(document.getElementById('priceMin').value) || parseFloat(document.getElementById('priceMinMobile')?.value) || 0;
+            const maxPrice = parseFloat(document.getElementById('priceMax').value) || parseFloat(document.getElementById('priceMaxMobile')?.value) || Infinity;
             const sort = document.getElementById('sortSelect').value;
 
             filteredProducts = productos.filter(p => {
-                const matchSearch = p.nombre.toLowerCase().includes(search);
+                const matchSearch = p.nombre.toLowerCase().includes(searchCombined);
                 const matchCategoria = categoria === 'todos' || p.categoria === categoria;
                 const matchPrice = p.precio >= minPrice && p.precio <= maxPrice;
                 return matchSearch && matchCategoria && matchPrice;
@@ -1136,39 +1685,273 @@
             renderProducts(filteredProducts, currentPage);
         }
 
-        // ========== EVENTOS ==========
-        document.getElementById('searchInput').addEventListener('input', filterProducts);
+        window.filterProducts = filterProducts;
+        window.changePage = changePage;
+
+        // ===== EVENTOS =====
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (mobileInput) mobileInput.value = this.value;
+            filterProducts();
+        });
+
+        document.getElementById('searchInputMobile')?.addEventListener('input', function() {
+            const desktopInput = document.getElementById('searchInput');
+            if (desktopInput) desktopInput.value = this.value;
+            filterProducts();
+        });
+
+        document.getElementById('priceMin').addEventListener('input', function() {
+            const mobileMin = document.getElementById('priceMinMobile');
+            if (mobileMin) mobileMin.value = this.value;
+        });
+        document.getElementById('priceMax').addEventListener('input', function() {
+            const mobileMax = document.getElementById('priceMaxMobile');
+            if (mobileMax) mobileMax.value = this.value;
+        });
+        document.getElementById('priceMinMobile')?.addEventListener('input', function() {
+            const desktopMin = document.getElementById('priceMin');
+            if (desktopMin) desktopMin.value = this.value;
+        });
+        document.getElementById('priceMaxMobile')?.addEventListener('input', function() {
+            const desktopMax = document.getElementById('priceMax');
+            if (desktopMax) desktopMax.value = this.value;
+        });
+
         document.getElementById('sortSelect').addEventListener('change', filterProducts);
         document.getElementById('applyPriceFilter').addEventListener('click', filterProducts);
+        document.getElementById('applyPriceFilterMobile')?.addEventListener('click', filterProducts);
 
-        document.querySelectorAll('#categoriaList a').forEach(link => {
+        document.querySelectorAll('#categoriaList a, #categoriaListMobile a').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                document.querySelectorAll('#categoriaList a').forEach(a => a.classList.remove('active', 'text-gray-900'));
-                document.querySelectorAll('#categoriaList a').forEach(a => a.classList.add('text-gray-500'));
-                link.classList.add('active', 'text-gray-900');
-                link.classList.remove('text-gray-500');
+                const categoria = link.dataset.categoria;
+                document.querySelectorAll('#categoriaList a, #categoriaListMobile a').forEach(a => {
+                    a.classList.remove('active', 'text-gray-900');
+                    a.classList.add('text-gray-500');
+                });
+                document.querySelectorAll(`#categoriaList a[data-categoria="${categoria}"], #categoriaListMobile a[data-categoria="${categoria}"]`).forEach(a => {
+                    a.classList.add('active', 'text-gray-900');
+                    a.classList.remove('text-gray-500');
+                });
                 filterProducts();
             });
         });
 
-        // ========== LEYENDAS DEL BANNER ==========
+        // ===== MENÚ HAMBURGUESA =====
+        function abrirMenuHamburguesa() {
+            document.getElementById('mobileMenuPanel').classList.add('open');
+            document.getElementById('mobileMenuOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function cerrarMenuHamburguesa() {
+            document.getElementById('mobileMenuPanel').classList.remove('open');
+            document.getElementById('mobileMenuOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('menuHamburgerBtn').addEventListener('click', abrirMenuHamburguesa);
+
+        // ===== BANNER SHOWCASE =====
+        let bannerCurrentIndex = 0;
+        let bannerAutoSlideInterval = null;
+
+        function getBannerItemsPerView() {
+            if (window.innerWidth < 640) return 2;
+            if (window.innerWidth < 1024) return 3;
+            return 4;
+        }
+
+        function renderBanner() {
+            const track = document.getElementById('bannerTrack');
+            const dots = document.getElementById('bannerDots');
+            if (!track) return;
+
+            const availableProducts = productos.filter(p => p.stock === true);
+            
+            if (availableProducts.length === 0) {
+                track.innerHTML = `
+                    <div class="flex items-center justify-center w-full py-8 text-white/40 text-sm">
+                        No hay productos disponibles
+                    </div>
+                `;
+                return;
+            }
+
+            const duplicated = [...availableProducts, ...availableProducts, ...availableProducts];
+            
+            track.innerHTML = duplicated.map((p, index) => `
+                <div class="banner-item flex-shrink-0 w-[calc(50%-6px)] sm:w-[calc(33.33%-10px)] md:w-[calc(25%-12px)] bg-white/5 backdrop-blur-sm rounded-xl overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-300 group cursor-pointer" 
+                     onclick="window.location.href='#tiendaMerch'; filterProductsByCategoria('${p.categoria}')">
+                    <div class="relative aspect-square overflow-hidden bg-white/5">
+                        <img src="./IMAGES/${p.imagen}" alt="${p.nombre}" 
+                             class="w-full h-full object-contain p-2 sm:p-3 md:p-4 group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='./IMAGES/logo.png'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-2 sm:p-3 md:p-4">
+                        <p class="text-white/60 text-[8px] sm:text-[10px] uppercase tracking-wider font-medium">${getCategoriaLabel(p.categoria)}</p>
+                        <p class="text-white font-medium text-xs sm:text-sm truncate">${p.nombre}</p>
+                        <div class="flex items-center justify-between mt-1">
+                            <span class="text-white/80 font-semibold text-xs sm:text-sm">$${p.precio}</span>
+                            <span class="text-emerald-400 text-[8px] sm:text-[10px] font-medium">● Disponible</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const totalSlides = availableProducts.length;
+            const itemsPerView = getBannerItemsPerView();
+            const totalDots = Math.ceil(totalSlides / itemsPerView);
+            
+            dots.innerHTML = Array.from({ length: totalDots }, (_, i) => `
+                <button class="w-1.5 h-1.5 rounded-full transition-all duration-300 ${i === 0 ? 'bg-white w-4' : 'bg-white/30 hover:bg-white/50'}" 
+                        data-index="${i}" 
+                        onclick="bannerGoTo(${i})"></button>
+            `).join('');
+
+            bannerCurrentIndex = 0;
+            updateBannerPosition(false);
+        }
+
+        function updateBannerPosition(animate = true) {
+            const track = document.getElementById('bannerTrack');
+            const dots = document.querySelectorAll('#bannerDots button');
+            if (!track) return;
+
+            const itemsPerView = getBannerItemsPerView();
+            const availableProducts = productos.filter(p => p.stock === true);
+            const totalSlides = availableProducts.length;
+            const totalDots = Math.ceil(totalSlides / itemsPerView);
+            
+            const totalItems = availableProducts.length * 3;
+            const maxIndex = totalItems - itemsPerView;
+            
+            let adjustedIndex = bannerCurrentIndex;
+            if (adjustedIndex < 0) adjustedIndex = totalItems - itemsPerView;
+            if (adjustedIndex > maxIndex) adjustedIndex = 0;
+            
+            const firstItem = track.querySelector('.banner-item');
+            const itemWidth = firstItem ? firstItem.offsetWidth : 0;
+            const gap = window.innerWidth < 640 ? 6 : window.innerWidth < 1024 ? 10 : 12;
+            const offset = -adjustedIndex * (itemWidth + gap);
+            
+            track.style.transition = animate ? 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)' : 'none';
+            track.style.transform = `translateX(${offset}px)`;
+
+            const currentDotIndex = Math.floor(adjustedIndex / itemsPerView) % totalDots;
+            dots.forEach((dot, i) => {
+                if (i === currentDotIndex) {
+                    dot.classList.add('bg-white', 'w-4');
+                    dot.classList.remove('bg-white/30', 'w-1.5');
+                } else {
+                    dot.classList.add('bg-white/30', 'w-1.5');
+                    dot.classList.remove('bg-white', 'w-4');
+                }
+            });
+        }
+
+        function bannerNext() {
+            const availableProducts = productos.filter(p => p.stock === true);
+            const itemsPerView = getBannerItemsPerView();
+            const totalSlides = availableProducts.length;
+            
+            bannerCurrentIndex += itemsPerView;
+            if (bannerCurrentIndex >= totalSlides * 2) {
+                bannerCurrentIndex = 0;
+            }
+            updateBannerPosition(true);
+        }
+
+        function bannerPrev() {
+            const availableProducts = productos.filter(p => p.stock === true);
+            const itemsPerView = getBannerItemsPerView();
+            const totalSlides = availableProducts.length;
+            
+            bannerCurrentIndex -= itemsPerView;
+            if (bannerCurrentIndex < 0) {
+                bannerCurrentIndex = totalSlides * 2 - itemsPerView;
+            }
+            updateBannerPosition(true);
+        }
+
+        function bannerGoTo(index) {
+            const itemsPerView = getBannerItemsPerView();
+            bannerCurrentIndex = index * itemsPerView;
+            updateBannerPosition(true);
+        }
+
+        function filterProductsByCategoria(categoria) {
+            const categoriaLink = document.querySelector(`#categoriaList a[data-categoria="${categoria}"]`);
+            if (categoriaLink) {
+                categoriaLink.click();
+                document.getElementById('tiendaMerch').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function startBannerAutoSlide() {
+            if (bannerAutoSlideInterval) clearInterval(bannerAutoSlideInterval);
+            bannerAutoSlideInterval = setInterval(() => {
+                bannerNext();
+            }, 5000);
+        }
+
+        function stopBannerAutoSlide() {
+            if (bannerAutoSlideInterval) {
+                clearInterval(bannerAutoSlideInterval);
+                bannerAutoSlideInterval = null;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderBanner();
+            startBannerAutoSlide();
+
+            document.getElementById('bannerNext')?.addEventListener('click', () => {
+                stopBannerAutoSlide();
+                bannerNext();
+                setTimeout(startBannerAutoSlide, 3000);
+            });
+
+            document.getElementById('bannerPrev')?.addEventListener('click', () => {
+                stopBannerAutoSlide();
+                bannerPrev();
+                setTimeout(startBannerAutoSlide, 3000);
+            });
+
+            const bannerTrack = document.getElementById('bannerTrack');
+            if (bannerTrack) {
+                bannerTrack.addEventListener('mouseenter', stopBannerAutoSlide);
+                bannerTrack.addEventListener('mouseleave', startBannerAutoSlide);
+                bannerTrack.addEventListener('touchstart', stopBannerAutoSlide);
+                bannerTrack.addEventListener('touchend', () => {
+                    setTimeout(startBannerAutoSlide, 5000);
+                });
+            }
+        });
+
+        let bannerResizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(bannerResizeTimeout);
+            bannerResizeTimeout = setTimeout(() => {
+                renderBanner();
+            }, 300);
+        });
+
+        // ===== BANNER =====
         const leyendas = [
-            '<span class="text-indigo-400 font-medium">✦</span> Usa el código <span class="text-white font-medium">EJL15</span> en tu primera compra',
-            '<span class="text-indigo-400 font-medium">✦</span> Envío gratis en pedidos mayores a <span class="text-white font-medium">$800</span>',
-            '<span class="text-indigo-400 font-medium">✦</span> 15% de descuento en tu segunda compra con código <span class="text-white font-medium">EJL20</span>',
-            '<span class="text-indigo-400 font-medium">✦</span> Lleva <span class="text-white font-medium">2 playeras</span> y obtén un 10% extra',
-            '<span class="text-indigo-400 font-medium">✦</span> ¡Nuevo diseño! <span class="text-white font-medium">Playera Edición Especial</span> ya disponible'
+            '<span class="text-white font-medium">✦</span> Usa el código <span class="text-white font-medium">EJL15</span> en tu primera compra',
+            '<span class="text-white font-medium">✦</span> Envío gratis en pedidos mayores a <span class="text-white font-medium">$800</span>',
+            '<span class="text-white font-medium">✦</span> 15% de descuento en tu segunda compra con código <span class="text-white font-medium">EJL20</span>',
+            '<span class="text-white font-medium">✦</span> Lleva <span class="text-white font-medium">2 playeras</span> y obtén un 10% extra',
+            '<span class="text-white font-medium">✦</span> ¡Nuevo diseño! <span class="text-white font-medium">Playera Edición Especial</span> ya disponible'
         ];
 
         let bannerIndex = 0;
         const bannerText = document.getElementById('bannerText');
 
         if (bannerText) {
-            bannerText.style.transition = 'all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-            bannerText.style.opacity = '1';
-            bannerText.style.transform = 'translateY(0px)';
-            
             setInterval(() => {
                 bannerText.style.opacity = '0';
                 bannerText.style.transform = 'translateY(-6px)';
@@ -1183,7 +1966,13 @@
 
         // ========== INICIALIZAR ==========
         filterProducts();
-        updateCartUI();
+
+        window.abrirMenuHamburguesa = abrirMenuHamburguesa;
+        window.cerrarMenuHamburguesa = cerrarMenuHamburguesa;
+        window.filterProductsByCategoria = filterProductsByCategoria;
+        window.bannerNext = bannerNext;
+        window.bannerPrev = bannerPrev;
+        window.bannerGoTo = bannerGoTo;
     </script>
 </body>
 </html>
