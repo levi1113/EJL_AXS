@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Test Firebase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <h1 class="text-3xl font-bold">Test Firebase</h1>
+    <div id="status">Cargando...</div>
+    <script type="importmap">
+    {
+        "imports": {
+            "firebase": "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js",
+            "firebase/auth": "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js"
+        }
+    }
+    </script>
+    <script type="module">
+        import { initializeApp } from 'firebase';
+        import { getAuth } from 'firebase/auth';
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyAddoknO4HnsYdxH7HmfG8aqxqfGggF-HA",
+            authDomain: "ejercito-juvenil-libano.firebaseapp.com",
+            projectId: "ejercito-juvenil-libano",
+            storageBucket: "ejercito-juvenil-libano.firebasestorage.app",
+            messagingSenderId: "459413328479",
+            appId: "1:459413328479:web:6ac3d1c39335410a4e41ea",
+            measurementId: "G-KZKM405FLF"
+        };
+        
+        try {
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            document.getElementById('status').textContent = '✅ Firebase funciona';
+            document.getElementById('status').className = 'text-green-500';
+        } catch (error) {
+            document.getElementById('status').textContent = '❌ Error: ' + error.message;
+            document.getElementById('status').className = 'text-red-500';
+        }
+    </script>
+</body>
+</html>

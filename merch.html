@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>EJL | Merch</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -213,6 +213,11 @@
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .profile-pic-large:hover {
+            transform: scale(1.05);
         }
 
         /* ===== BANNER ===== */
@@ -320,6 +325,25 @@
             border-radius: 1.5rem;
         }
 
+        /* ===== MODAL DE BIENVENIDA ===== */
+        #modalBienvenida {
+            transition: opacity 0.4s ease;
+        }
+        #modalBienvenida.hidden {
+            display: none !important;
+        }
+        #modalBienvenida:not(.hidden) {
+            display: flex !important;
+        }
+        .modal-glass {
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            border-radius: 1.5rem;
+        }
+
         /* ===== SCROLLBAR ===== */
         ::-webkit-scrollbar {
             width: 4px;
@@ -385,9 +409,348 @@
         .banner-track {
             transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
+
+        /* ===== MODAL FOTO COMPLETA ===== */
+        .foto-completa-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .foto-completa-overlay img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 16px;
+            object-fit: contain;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: scaleIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* ======================================== */
+        /* ===== MEJORAS SOLO PARA MÓVIL ===== */
+        /* ======================================== */
+        @media (max-width: 768px) {
+            html {
+                font-size: 18px;
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+            
+            body {
+                font-size: 1rem;
+                line-height: 1.6;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+            
+            .btn-primary,
+            .btn-outline,
+            button {
+                min-height: 48px !important;
+                min-width: 48px !important;
+                padding: 12px 24px !important;
+                font-size: 1rem !important;
+                border-radius: 16px !important;
+            }
+            
+            input,
+            select,
+            textarea {
+                font-size: 1rem !important;
+                min-height: 48px !important;
+                padding: 12px 16px !important;
+                border-radius: 16px !important;
+            }
+            
+            .product-card {
+                border-radius: 1.5rem !important;
+                padding: 4px !important;
+            }
+            
+            .product-card h3 {
+                font-size: 1.1rem !important;
+            }
+            
+            .product-card .text-gray-400.text-\[8px\] {
+                font-size: 0.75rem !important;
+            }
+            
+            .product-card .text-gray-900.font-medium {
+                font-size: 1.1rem !important;
+            }
+            
+            .product-card .text-right span {
+                font-size: 1.2rem !important;
+            }
+            
+            .product-card button {
+                font-size: 0.9rem !important;
+                padding: 10px 20px !important;
+                min-height: 44px !important;
+            }
+            
+            .mobile-menu-panel {
+                width: 90% !important;
+                max-width: 360px !important;
+                padding: 28px 24px !important;
+            }
+            
+            .mobile-menu-panel .menu-item {
+                font-size: 1.1rem !important;
+                padding: 14px 18px !important;
+            }
+            
+            #cartSidebar {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+            
+            #cartSidebar h2 {
+                font-size: 1.3rem !important;
+            }
+            
+            #cartItems .cart-item {
+                padding: 12px 0 !important;
+            }
+            
+            #cartItems .cart-item .text-gray-900 {
+                font-size: 1rem !important;
+            }
+            
+            #cartItems .cart-item .text-gray-400 {
+                font-size: 0.85rem !important;
+            }
+            
+            #cartTotal {
+                font-size: 1.5rem !important;
+            }
+            
+            #codigoDescuento {
+                font-size: 1rem !important;
+                min-height: 48px !important;
+            }
+            
+            #cuponesAplicados span {
+                font-size: 0.85rem !important;
+            }
+            
+            .glass-modal {
+                padding: 24px !important;
+                margin: 16px !important;
+                border-radius: 1.5rem !important;
+            }
+            
+            .glass-modal h2 {
+                font-size: 1.5rem !important;
+            }
+            
+            .glass-modal input {
+                font-size: 1rem !important;
+                min-height: 48px !important;
+            }
+            
+            .glass-modal button {
+                font-size: 1rem !important;
+                min-height: 52px !important;
+            }
+            
+            #perfilModal .glass-modal {
+                padding: 20px !important;
+            }
+            
+            #perfilModal input {
+                font-size: 1rem !important;
+                min-height: 48px !important;
+            }
+            
+            #perfilModal .profile-pic-large {
+                width: 100px !important;
+                height: 100px !important;
+            }
+            
+            #historialModal .glass-modal {
+                padding: 16px !important;
+            }
+            
+            #historialModal .text-gray-900 {
+                font-size: 1rem !important;
+            }
+            
+            #topBanner .text-white\/70 {
+                font-size: 0.8rem !important;
+            }
+            
+            .banner-item .text-white {
+                font-size: 0.85rem !important;
+            }
+            
+            .banner-item .text-white\/80 {
+                font-size: 0.9rem !important;
+            }
+            
+            .sidebar-mobile-trigger svg {
+                width: 28px !important;
+                height: 28px !important;
+            }
+            
+            .pagination-btn {
+                font-size: 0.85rem !important;
+                padding: 8px 16px !important;
+                min-height: 40px !important;
+            }
+            
+            .text-gray-400.text-\[8px\] {
+                font-size: 0.7rem !important;
+            }
+            
+            h1, h2, h3, h4 {
+                letter-spacing: -0.02em !important;
+            }
+
+            #cartButton {
+                width: 60px !important;
+                height: 60px !important;
+                bottom: 24px !important;
+                right: 24px !important;
+            }
+
+            #cartButton svg {
+                width: 28px !important;
+                height: 28px !important;
+            }
+        }
+
+        /* ===== MODAL DE ALERTA PERSONALIZADO ===== */
+        #alertaModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        #alertaModal.active {
+            display: flex;
+        }
+        .alerta-contenido {
+            background: white;
+            border-radius: 1.5rem;
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+            animation: scaleIn 0.3s ease;
+        }
+        .alerta-icono {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 1rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .alerta-icono.success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        .alerta-icono.error {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        .alerta-icono.warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .alerta-icono.info {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .alerta-icono svg {
+            width: 28px;
+            height: 28px;
+        }
+        .alerta-titulo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+        .alerta-mensaje {
+            font-size: 0.95rem;
+            color: #6b7280;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .alerta-boton {
+            padding: 0.6rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            background: #111827;
+            color: white;
+        }
+        .alerta-boton:hover {
+            background: #1f2937;
+            transform: scale(1.02);
+        }
+        .alerta-boton.success-btn {
+            background: #16a34a;
+        }
+        .alerta-boton.success-btn:hover {
+            background: #15803d;
+        }
+        .alerta-boton.error-btn {
+            background: #dc2626;
+        }
+        .alerta-boton.error-btn:hover {
+            background: #b91c1c;
+        }
+        .alerta-boton.warning-btn {
+            background: #d97706;
+        }
+        .alerta-boton.warning-btn:hover {
+            background: #b45309;
+        }
     </style>
 </head>
 <body>
+
+    <!-- ========== MODAL DE ALERTA PERSONALIZADO ========== -->
+    <div id="alertaModal">
+        <div class="alerta-contenido">
+            <div class="alerta-icono success" id="alertaIcono">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <p class="alerta-titulo" id="alertaTitulo">¡Éxito!</p>
+            <p class="alerta-mensaje" id="alertaMensaje">Operación completada correctamente.</p>
+            <button class="alerta-boton" id="alertaBoton">Entendido</button>
+        </div>
+    </div>
 
     <!-- ========== BANNER SUPERIOR ========== -->
     <div id="topBanner" class="relative w-full banner-gradient py-2 sm:py-2.5 md:py-3 overflow-hidden border-b border-white/5">
@@ -692,7 +1055,7 @@
         </div>
     </section>
 
-    <!-- ========== CARRITO ========== -->
+    <!-- ========== CARRITO CON CUPONES ========== -->
     <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white/95 backdrop-blur-xl shadow-2xl z-[100] transform translate-x-full transition-transform duration-500 ease-in-out">
         <div class="flex flex-col h-full">
             <div class="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-gray-100">
@@ -703,15 +1066,47 @@
                     </svg>
                 </button>
             </div>
+            
             <div id="cartItems" class="flex-1 overflow-y-auto px-4 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
                 <p class="text-gray-400 text-xs sm:text-sm text-center py-6 sm:py-8">Tu carrito está vacío</p>
             </div>
+
+            <!-- ===== SECCIÓN DE CUPONES ===== -->
             <div class="border-t border-gray-100 px-4 sm:px-6 py-3 sm:py-4 bg-gray-50/50">
-                <div class="flex justify-between items-center mb-3 sm:mb-4">
-                    <span class="text-gray-600 text-xs sm:text-sm">Total</span>
-                    <span id="cartTotal" class="text-lg sm:text-xl font-semibold text-gray-900">$0</span>
+                <div class="space-y-3">
+                    <!-- Input de cupón -->
+                    <div class="flex gap-2">
+                        <input type="text" id="codigoDescuento" placeholder="Código de descuento" 
+                               class="flex-1 px-3 py-2 rounded-xl glass-input text-gray-800 placeholder-gray-400 focus:outline-none transition text-sm">
+                        <button onclick="aplicarCupon()" class="px-4 py-2 rounded-xl bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 transition">
+                            Aplicar
+                        </button>
+                    </div>
+                    <div id="mensajeCupon" class="text-xs mt-1 hidden"></div>
+                    
+                    <!-- Cupones aplicados -->
+                    <div id="cuponesAplicados" class="mt-2 space-y-1">
+                        <!-- Se generan con JavaScript -->
+                    </div>
                 </div>
-                <button id="checkoutBtn" onclick="checkoutWhatsApp()" class="w-full py-2.5 sm:py-3 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10">
+
+                <!-- Total con descuento -->
+                <div class="mt-3 pt-3 border-t border-gray-200">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600 text-xs sm:text-sm">Subtotal</span>
+                        <span id="cartSubtotal" class="text-sm font-medium text-gray-900">$0</span>
+                    </div>
+                    <div id="descuentoRow" class="flex justify-between items-center hidden">
+                        <span class="text-gray-600 text-xs sm:text-sm">Descuentos</span>
+                        <span id="cartDescuento" class="text-sm font-medium text-emerald-600">-$0</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-1 pt-1 border-t border-gray-200">
+                        <span class="text-gray-900 font-semibold text-sm">Total</span>
+                        <span id="cartTotal" class="text-lg sm:text-xl font-semibold text-gray-900">$0</span>
+                    </div>
+                </div>
+
+                <button id="checkoutBtn" onclick="checkoutWhatsApp()" class="w-full mt-3 py-2.5 sm:py-3 rounded-xl bg-gray-900 text-white text-xs sm:text-sm font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10">
                     Enviar pedido por WhatsApp
                 </button>
                 <p class="text-gray-400 text-[9px] sm:text-[10px] text-center mt-1.5 sm:mt-2">Los pedidos se confirman por WhatsApp</p>
@@ -771,7 +1166,7 @@
             <form id="perfilForm" onsubmit="return false;">
                 <div class="flex flex-col items-center mb-4 sm:mb-6">
                     <div class="relative">
-                        <img id="perfilPreview" src="https://ui-avatars.com/api/?name=Usuario&background=000&color=fff&size=80" alt="Perfil" class="profile-pic-large">
+                        <img id="perfilPreview" src="https://ui-avatars.com/api/?name=Usuario&background=000&color=fff&size=80" alt="Perfil" class="profile-pic-large" onclick="verFotoCompleta()">
                         <div class="file-input-wrapper absolute bottom-0 right-0">
                             <button type="button" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-[10px] sm:text-xs hover:bg-gray-800 transition shadow-lg">
                                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -782,7 +1177,7 @@
                             <input type="file" id="fotoPerfilInput" accept="image/*">
                         </div>
                     </div>
-                    <p class="text-gray-400 text-[8px] sm:text-[10px] mt-1.5 sm:mt-2">Toca el lápiz para cambiar tu foto</p>
+                    <p class="text-gray-400 text-[8px] sm:text-[10px] mt-1.5 sm:mt-2">Toca la foto para verla completa</p>
                 </div>
 
                 <div class="space-y-2 sm:space-y-3">
@@ -816,6 +1211,49 @@
         </div>
     </div>
 
+    <!-- ========== MODAL DE BIENVENIDA (VIDEO MERCH) ========== -->
+    <div id="modalBienvenida" class="fixed inset-0 z-[999] bg-black/70 backdrop-blur-md flex items-center justify-center hidden">
+        <div class="modal-glass p-4 sm:p-6 md:p-8 w-full max-w-sm mx-4 relative">
+            
+            <button onclick="cerrarModalBienvenida()" class="absolute top-2 right-3 text-gray-400 hover:text-gray-700 transition text-2xl font-light z-10">
+                ✕
+            </button>
+
+            <div class="text-center">
+                <h3 class="text-gray-900 text-xl font-light tracking-tight mb-1">
+                    <span class="font-medium">EJL</span> Merch
+                </h3>
+                <p class="text-gray-400 text-[10px] uppercase tracking-widest mb-4">Nueva temporada</p>
+
+                <div class="relative rounded-xl overflow-hidden shadow-2xl bg-black mx-auto" style="max-width: 280px; aspect-ratio: 9/16;">
+                    <video 
+                        class="w-full h-full object-cover"
+                        controls
+                        playsinline
+                        poster="./IMAGES/video-merch-poster.jpg"
+                    >
+                        <source src="./IMAGES/ejl_video_merch.mp4" type="video/mp4">
+                        Tu navegador no soporta videos.
+                    </video>
+                </div>
+
+                <p class="text-gray-600 text-sm mt-4 leading-relaxed max-w-xs mx-auto">
+                    "Hola EJL, estamos muy contentos de presentarles nuestra sección de merch. 
+                    Playeras, sudaderas, gorras y accesorios con el estilo de la familia."
+                </p>
+
+                <div class="flex gap-3 mt-4 justify-center">
+                    <button onclick="cerrarModalBienvenida()" class="px-6 py-2 rounded-xl bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition">
+                        Saltar
+                    </button>
+                    <button onclick="cerrarModalBienvenida()" class="px-6 py-2 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition shadow-lg shadow-black/10">
+                        Ver tienda
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ========== FIREBASE ========== -->
     <script type="importmap">
         {
@@ -831,8 +1269,8 @@
     <script type="module">
         import { initializeApp } from 'firebase';
         import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, query, orderBy, getDocs } from 'firebase/firestore';
-        import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, query, where, orderBy, getDocs, increment, arrayUnion } from 'firebase/firestore';
+        //import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 
         const firebaseConfig = {
             apiKey: "AIzaSyAddoknO4HnsYdxH7HmfG8aqxqfGggF-HA",
@@ -847,12 +1285,135 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const storage = getStorage(app);
+        //const storage = getStorage(app);
 
         let currentUserData = null;
         let currentUser = null;
-        let carritoData = [];
         let historialCompras = [];
+        let cuponesAplicados = [];
+        let descuentoTotal = 0;
+
+        // ===== FUNCIÓN PARA MOSTRAR ALERTAS PERSONALIZADAS =====
+        function mostrarAlerta(tipo, titulo, mensaje) {
+            const modal = document.getElementById('alertaModal');
+            const icono = document.getElementById('alertaIcono');
+            const tituloEl = document.getElementById('alertaTitulo');
+            const mensajeEl = document.getElementById('alertaMensaje');
+            const boton = document.getElementById('alertaBoton');
+
+            // Configurar icono según tipo
+            const iconos = {
+                success: { svg: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>', bg: 'success', color: 'success' },
+                error: { svg: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>', bg: 'error', color: 'error-btn' },
+                warning: { svg: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>', bg: 'warning', color: 'warning-btn' },
+                info: { svg: '<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>', bg: 'info', color: 'success-btn' }
+            };
+
+            const config = iconos[tipo] || iconos.info;
+
+            // Aplicar estilos
+            icono.className = `alerta-icono ${config.bg}`;
+            icono.innerHTML = config.svg;
+            tituloEl.textContent = titulo || (tipo === 'success' ? 'Éxito' : tipo === 'error' ? 'Error' : tipo === 'warning' ? 'Atención' : 'Información');
+            mensajeEl.textContent = mensaje || 'Operación completada.';
+            boton.className = `alerta-boton ${config.color}`;
+
+            // Mostrar modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // Cerrar con botón
+            boton.onclick = function() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            };
+
+            // Cerrar con clic fuera del modal
+            modal.onclick = function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+
+            // Cerrar con tecla ESC
+            document.addEventListener('keydown', function closeOnEsc(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                    document.removeEventListener('keydown', closeOnEsc);
+                }
+            });
+        }
+
+        // ===== CARRITO EN FIRESTORE (SINCRONIZACIÓN) =====
+        async function guardarCarritoEnFirestore() {
+            if (!currentUser) return;
+            
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            try {
+                await setDoc(doc(db, "carritos", currentUser.uid), {
+                    uid: currentUser.uid,
+                    items: cart,
+                    actualizado: new Date().toISOString()
+                }, { merge: true });
+                console.log('💾 Carrito guardado en Firestore');
+            } catch (error) {
+                console.error('❌ Error al guardar carrito:', error);
+            }
+        }
+
+        async function cargarCarritoDesdeFirestore() {
+            if (!currentUser) return [];
+            
+            try {
+                const docRef = doc(db, "carritos", currentUser.uid);
+                const docSnap = await getDoc(docRef);
+                
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    const items = data.items || [];
+                    console.log('📦 Carrito cargado desde Firestore:', items.length, 'productos');
+                    return items;
+                }
+            } catch (error) {
+                console.error('❌ Error al cargar carrito:', error);
+            }
+            return [];
+        }
+
+        async function sincronizarCarrito() {
+            if (!currentUser) return;
+            
+            // 1. Cargar carrito desde Firestore
+            const firestoreCart = await cargarCarritoDesdeFirestore();
+            
+            // 2. Cargar carrito desde localStorage
+            const localCart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // 3. Si hay carrito en Firestore y NO en local, usar Firestore
+            if (firestoreCart.length > 0 && localCart.length === 0) {
+                localStorage.setItem('cart', JSON.stringify(firestoreCart));
+                console.log('📥 Carrito restaurado desde Firestore');
+            }
+            // 4. Si hay carrito en local y NO en Firestore, subir a Firestore
+            else if (localCart.length > 0 && firestoreCart.length === 0) {
+                await guardarCarritoEnFirestore();
+                console.log('📤 Carrito subido a Firestore');
+            }
+            // 5. Si ambos tienen productos, usar el más reciente
+            else if (localCart.length > 0 && firestoreCart.length > 0) {
+                if (localCart.length >= firestoreCart.length) {
+                    await guardarCarritoEnFirestore();
+                    console.log('🔄 Carrito sincronizado (local → Firestore)');
+                } else {
+                    localStorage.setItem('cart', JSON.stringify(firestoreCart));
+                    console.log('🔄 Carrito sincronizado (Firestore → local)');
+                }
+            }
+            
+            actualizarUIcarrito();
+        }
 
         // ===== FUNCIONES DE AUTENTICACIÓN =====
         function registrarUsuario(email, password) {
@@ -869,25 +1430,28 @@
                         creado: new Date().toISOString()
                     });
                     
-                    await setDoc(doc(db, "carritos", user.uid), {
-                        productos: [],
-                        actualizado: new Date().toISOString()
-                    });
-                    
                     await setDoc(doc(db, "compras", user.uid), {
                         uid: user.uid,
                         ultimaCompra: new Date().toISOString()
                     });
                     
                     console.log('✅ Usuario registrado:', user.email);
-                    alert('✅ ¡Registro exitoso! Completa tu perfil.');
+                    mostrarAlerta('success', '¡Registro exitoso!', 'Tu cuenta ha sido creada correctamente. Ahora puedes completar tu perfil.');
                     
                     cargarPerfilParaEditar(user);
                     document.getElementById('perfilModal').classList.remove('hidden');
                 })
                 .catch((error) => {
                     console.error('❌ Error:', error.message);
-                    alert('❌ Error al registrar: ' + error.message);
+                    let mensaje = 'Ocurrió un error al registrar tu cuenta.';
+                    if (error.message.includes('email-already-in-use')) {
+                        mensaje = 'Este correo electrónico ya está registrado. Por favor, inicia sesión o usa otro correo.';
+                    } else if (error.message.includes('weak-password')) {
+                        mensaje = 'La contraseña debe tener al menos 6 caracteres. Por favor, elige una contraseña más segura.';
+                    } else if (error.message.includes('invalid-email')) {
+                        mensaje = 'El correo electrónico no es válido. Por favor, verifica que esté bien escrito.';
+                    }
+                    mostrarAlerta('error', 'Error al registrarse', mensaje);
                 });
         }
 
@@ -896,341 +1460,53 @@
                 .then((userCredential) => {
                     const user = userCredential.user;
                     console.log('✅ Sesión iniciada:', user.email);
-                    alert('✅ ¡Bienvenido de vuelta!');
+                    mostrarAlerta('success', '¡Bienvenido de vuelta!', 'Has iniciado sesión correctamente.');
                     location.reload();
                 })
                 .catch((error) => {
                     console.error('❌ Error:', error.message);
-                    alert('❌ Error al iniciar sesión: ' + error.message);
+                    let mensaje = 'Ocurrió un error al iniciar sesión.';
+                    if (error.message.includes('user-not-found')) {
+                        mensaje = 'No encontramos una cuenta con este correo. Por favor, verifica tu correo o regístrate.';
+                    } else if (error.message.includes('wrong-password')) {
+                        mensaje = 'La contraseña es incorrecta. Por favor, inténtalo de nuevo.';
+                    } else if (error.message.includes('invalid-email')) {
+                        mensaje = 'El correo electrónico no es válido. Por favor, verifica que esté bien escrito.';
+                    } else if (error.message.includes('too-many-requests')) {
+                        mensaje = 'Demasiados intentos fallidos. Por favor, espera unos minutos y vuelve a intentarlo.';
+                    }
+                    mostrarAlerta('error', 'Error al iniciar sesión', mensaje);
                 });
         }
 
         function cerrarSesion() {
-            signOut(auth)
-                .then(() => {
-                    console.log('✅ Sesión cerrada');
-                    localStorage.removeItem('cart');
-                    document.getElementById('cartCount').textContent = '0';
-                    document.getElementById('cartCountFloat').textContent = '0';
-                    document.getElementById('cartItems').innerHTML = `<p class="text-gray-400 text-sm text-center py-8">Tu carrito está vacío</p>`;
-                    document.getElementById('cartTotal').textContent = '$0';
-                    carritoData = [];
-                    location.reload();
-                })
-                .catch((error) => {
-                    console.error('❌ Error:', error.message);
-                });
-        }
-
-        // ===== CARGAR CARRITO DESDE FIRESTORE =====
-        async function cargarCarritoDesdeFirestore(uid) {
-            try {
-                const docRef = doc(db, "carritos", uid);
-                const docSnap = await getDoc(docRef);
-                
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    carritoData = data.productos || [];
-                    console.log('📦 Carrito cargado:', carritoData);
-                    actualizarUIcarrito();
-                    return carritoData;
-                } else {
-                    await setDoc(doc(db, "carritos", uid), {
-                        productos: [],
-                        actualizado: new Date().toISOString()
-                    });
-                    carritoData = [];
-                    return [];
-                }
-            } catch (error) {
-                console.error('❌ Error al cargar carrito:', error);
-                return [];
-            }
-        }
-
-        // ===== GUARDAR CARRITO EN FIRESTORE =====
-        async function guardarCarritoEnFirestore(uid, productos) {
-            try {
-                await setDoc(doc(db, "carritos", uid), {
-                    productos: productos,
-                    actualizado: new Date().toISOString()
-                });
-                console.log('💾 Carrito guardado en Firestore');
-            } catch (error) {
-                console.error('❌ Error al guardar carrito:', error);
-            }
-        }
-
-        // ===== CARGAR HISTORIAL =====
-async function cargarHistorial(uid) {
-    try {
-        // Asegurar que el documento padre existe
-        await setDoc(doc(db, "compras", uid), {
-            uid: uid,
-            ultimaCompra: new Date().toISOString()
-        }, { merge: true });
-        
-        const q = query(
-            collection(db, "compras", uid, "items"),
-            orderBy("fecha", "desc")
-        );
-        const querySnapshot = await getDocs(q);
-        historialCompras = [];
-        
-        querySnapshot.forEach((doc) => {
-            const data = doc.data();
-            historialCompras.push({ id: doc.id, ...data });
-        });
-        
-        console.log('📜 Historial cargado:', historialCompras.length, 'compras');
-        return historialCompras;
-    } catch (error) {
-        console.error('❌ Error al cargar historial:', error);
-        return [];
+    // ✅ Guardar carrito en Firestore antes de cerrar (si hay usuario)
+    if (currentUser) {
+        guardarCarritoEnFirestore();
     }
+    
+    signOut(auth)
+        .then(() => {
+            console.log('✅ Sesión cerrada');
+            
+            // ✅ LIMPIAR CARRITO DEL LOCALSTORAGE
+            localStorage.removeItem('cart');
+            localStorage.removeItem('cuponesAplicados');
+            localStorage.removeItem('descuentoTotal');
+            
+            // ✅ Actualizar UI
+            document.getElementById('cartCount').textContent = '0';
+            document.getElementById('cartCountFloat').textContent = '0';
+            document.getElementById('cartItems').innerHTML = `<p class="text-gray-400 text-sm text-center py-8">Tu carrito está vacío</p>`;
+            document.getElementById('cartTotal').textContent = '$0';
+            
+            location.reload();
+        })
+        .catch((error) => {
+            console.error('❌ Error:', error.message);
+            mostrarAlerta('error', 'Error al cerrar sesión', 'Ocurrió un error al cerrar sesión. Por favor, inténtalo de nuevo.');
+        });
 }
-
-        // ===== ACTUALIZAR UI CARRITO =====
-        function actualizarUIcarrito() {
-            const count = carritoData.reduce((sum, item) => sum + (item.cantidad || 1), 0);
-            document.getElementById('cartCount').textContent = count;
-            document.getElementById('cartCountFloat').textContent = count;
-            
-            const itemsContainer = document.getElementById('cartItems');
-            const totalEl = document.getElementById('cartTotal');
-            
-            if (carritoData.length === 0) {
-                itemsContainer.innerHTML = `<p class="text-gray-400 text-xs sm:text-sm text-center py-6 sm:py-8">Tu carrito está vacío</p>`;
-                totalEl.textContent = '$0';
-                return;
-            }
-            
-            itemsContainer.innerHTML = carritoData.map(item => `
-                <div class="cart-item flex items-center gap-3 sm:gap-4 py-2 sm:py-3 border-b border-gray-50">
-                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
-                        <img src="./IMAGES/${item.imagen}" alt="${item.nombre}" class="w-8 h-8 sm:w-12 sm:h-12 object-contain">
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-gray-900 text-xs sm:text-sm font-medium truncate">${item.nombre}</p>
-                        <p class="text-gray-400 text-[10px] sm:text-xs">$${item.precio} x ${item.cantidad || 1}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 sm:gap-2">
-                        <span class="text-gray-900 font-semibold text-xs sm:text-sm">$${(item.precio * (item.cantidad || 1))}</span>
-                        <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            
-            const total = carritoData.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
-            totalEl.textContent = `$${total}`;
-        }
-
-        // ===== FUNCIONES GLOBALES PARA EL CARRITO =====
-        window.addToCart = function(id) {
-            const producto = window.productos.find(p => p.id === id);
-            if (!producto) return;
-            
-            const existing = carritoData.find(item => item.id === id);
-            if (existing) {
-                existing.cantidad = (existing.cantidad || 1) + 1;
-            } else {
-                carritoData.push({ ...producto, cantidad: 1 });
-            }
-            
-            if (currentUser) {
-                guardarCarritoEnFirestore(currentUser.uid, carritoData);
-            } else {
-                localStorage.setItem('cart', JSON.stringify(carritoData));
-            }
-            
-            actualizarUIcarrito();
-            
-            const btn = document.querySelector(`[data-product-id="${id}"]`);
-            if (btn) {
-                btn.textContent = '✓ Añadido';
-                btn.classList.remove('btn-outline');
-                btn.classList.add('bg-gray-900', 'text-white', 'border-gray-900');
-                setTimeout(() => {
-                    btn.textContent = 'Añadir';
-                    btn.classList.add('btn-outline');
-                    btn.classList.remove('bg-gray-900', 'text-white', 'border-gray-900');
-                }, 1500);
-            }
-        };
-
-        window.removeFromCart = function(id) {
-            carritoData = carritoData.filter(item => item.id !== id);
-            
-            if (currentUser) {
-                guardarCarritoEnFirestore(currentUser.uid, carritoData);
-            } else {
-                localStorage.setItem('cart', JSON.stringify(carritoData));
-            }
-            
-            actualizarUIcarrito();
-        };
-
-        window.toggleCart = function() {
-            const sidebar = document.getElementById('cartSidebar');
-            const overlay = document.getElementById('cartOverlay');
-            sidebar.classList.toggle('cart-sidebar-open');
-            overlay.classList.toggle('active');
-            document.body.style.overflow = sidebar.classList.contains('cart-sidebar-open') ? 'hidden' : 'auto';
-        };
-
-// ===== CHECKOUT: Guarda pedido y abre WhatsApp =====
-window.checkoutWhatsApp = async function() {
-    if (carritoData.length === 0) {
-        alert('Tu carrito está vacío');
-        return;
-    }
-    
-    if (!currentUser) {
-        alert('⚠️ Inicia sesión para realizar tu pedido');
-        window.abrirLogin();
-        return;
-    }
-    
-    const total = carritoData.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
-    
-    // ===== PASO 1: Guardar pedido =====
-    let pedidoGuardado = false;
-    try {
-        const pedidoRef = collection(db, "pedidos");
-        await addDoc(pedidoRef, {
-            usuarioId: currentUser.uid,
-            nombreUsuario: currentUserData?.nombre || 'Usuario',
-            email: currentUser.email,
-            productos: carritoData.map(item => ({
-                id: item.id,
-                nombre: item.nombre,
-                precio: item.precio,
-                cantidad: item.cantidad || 1,
-                imagen: item.imagen
-            })),
-            total: total,
-            fecha: new Date().toISOString(),
-            estado: "pendiente",
-            fechaConfirmacion: null
-        });
-        pedidoGuardado = true;
-        console.log('✅ Pedido guardado como pendiente');
-    } catch (error) {
-        console.error('❌ Error al guardar pedido:', error);
-        alert('❌ Error al guardar el pedido. Intenta de nuevo.');
-        return;
-    }
-    
-    if (!pedidoGuardado) return;
-    
-    // ===== PASO 2: Abrir WhatsApp =====
-    let mensaje = '🛒 *Nuevo pedido EJL Merch*\n\n';
-    let totalMsg = 0;
-    
-    carritoData.forEach((item, index) => {
-        const subtotal = item.precio * (item.cantidad || 1);
-        mensaje += `${index + 1}. ${item.nombre} x${item.cantidad || 1} = $${subtotal}\n`;
-        totalMsg += subtotal;
-    });
-    
-    mensaje += `\n━━━━━━━━━━━━━━━━━━\n`;
-    mensaje += `💰 *Total: $${totalMsg}*\n\n`;
-    mensaje += `👤 *Cliente:* ${currentUserData?.nombre || 'Usuario'}\n`;
-    mensaje += `📧 *Email:* ${currentUser.email}\n\n`;
-    mensaje += `📦 *¿Cómo quieres recibir tu pedido?*\n`;
-    mensaje += `(Envío o recoger en iglesia)\n\n`;
-    mensaje += `📱 *Déjanos tu teléfono:*\n\n`;
-    mensaje += `_Este mensaje es automático. Un líder te contactará para confirmar._`;
-    
-    const url = `https://wa.me/527712077884?text=${encodeURIComponent(mensaje)}`;
-    
-    // Intentar abrir WhatsApp
-    try {
-        const newWindow = window.open(url, '_blank');
-        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-            // Si el navegador bloquea la ventana emergente, usar un enlace directo
-            window.location.href = url;
-        }
-    } catch (error) {
-        console.error('❌ Error al abrir WhatsApp:', error);
-        // Fallback: copiar el enlace al portapapeles
-        navigator.clipboard.writeText(url).then(() => {
-            alert('✅ Enlace de WhatsApp copiado al portapapeles. Pega el enlace en tu navegador.');
-        });
-    }
-    
-    // ===== PASO 3: Limpiar carrito =====
-    carritoData = [];
-    actualizarUIcarrito();
-    if (window.filterProducts) {
-        window.filterProducts();
-    }
-    
-    alert('✅ Pedido enviado. Un líder te contactará para confirmar.');
-};
-
-window.verHistorial = async function() {
-    if (!currentUser) {
-        alert('⚠️ Inicia sesión para ver tu historial de compras');
-        window.abrirLogin();
-        return;
-    }
-    
-    // ===== SIEMPRE RECARGAR EL HISTORIAL =====
-    await cargarHistorial(currentUser.uid);
-    console.log('🔄 Historial recargado');
-    
-    const modal = document.getElementById('historialModal');
-    const content = document.getElementById('historialContent');
-    
-    if (!modal) return;
-    
-    if (historialCompras.length === 0) {
-        content.innerHTML = `
-            <div class="text-center py-8">
-                <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
-                </svg>
-                <p class="text-gray-500 text-lg font-light">Aún no tienes compras</p>
-                <p class="text-gray-400 text-sm">¡Explora la tienda y haz tu primer pedido!</p>
-            </div>
-        `;
-    } else {
-        content.innerHTML = historialCompras.map(compra => `
-            <div class="glass p-4 rounded-xl border border-gray-100/50">
-                <div class="flex justify-between items-start mb-2">
-                    <div>
-                        <p class="text-gray-900 font-medium text-sm">${new Date(compra.fecha).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
-                        <p class="text-gray-500 text-xs">${new Date(compra.fecha).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}</p>
-                    </div>
-                    <span class="text-gray-900 font-bold text-lg">$${compra.total}</span>
-                </div>
-                <div class="flex flex-wrap gap-1.5 mt-1">
-                    ${compra.productos.map(p => `
-                        <span class="text-[10px] bg-gray-100 px-2 py-0.5 rounded-full text-gray-600">${p.nombre} ×${p.cantidad || 1}</span>
-                    `).join('')}
-                </div>
-                <div class="mt-2 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    <span class="text-[10px] text-emerald-600 font-medium">Completada</span>
-                </div>
-            </div>
-        `).join('');
-    }
-    
-    modal.classList.remove('hidden');
-};
-
-    window.cerrarHistorial = function() {
-    const modal = document.getElementById('historialModal');
-    if (modal) {
-        modal.classList.add('hidden');
-    }
-};
 
         // ===== CARGAR PERFIL USUARIO =====
         async function cargarPerfilUsuario(user) {
@@ -1267,11 +1543,18 @@ window.verHistorial = async function() {
                         document.getElementById('saludoContainer').classList.add('hidden');
                     }
                     
-                    const fotoUrl = currentUserData.foto && currentUserData.foto.startsWith('http') ? currentUserData.foto : `https://ui-avatars.com/api/?name=${nombre}&background=000&color=fff&size=40`;
-                    document.getElementById('userProfilePic').src = fotoUrl;
-                    document.getElementById('userProfilePicMobile').src = fotoUrl;
+                   // Asignar foto de perfil (soporta URL y base64)
+let fotoUrl = `https://ui-avatars.com/api/?name=${nombre}&background=000&color=fff&size=40`;
+if (currentUserData.foto && currentUserData.foto.startsWith('data:image')) {
+    // Es base64 (foto guardada)
+    fotoUrl = currentUserData.foto;
+} else if (currentUserData.foto && currentUserData.foto.startsWith('http')) {
+    // Es URL de Firebase Storage
+    fotoUrl = currentUserData.foto;
+}
+document.getElementById('userProfilePic').src = fotoUrl;
+document.getElementById('userProfilePicMobile').src = fotoUrl;
                     
-                    await cargarCarritoDesdeFirestore(user.uid);
                     await cargarHistorial(user.uid);
                     
                     if (window.filterProducts) {
@@ -1293,11 +1576,6 @@ window.verHistorial = async function() {
                         creado: new Date().toISOString()
                     });
                     
-                    await setDoc(doc(db, "carritos", user.uid), {
-                        productos: [],
-                        actualizado: new Date().toISOString()
-                    });
-                    
                     await setDoc(doc(db, "compras", user.uid), {
                         uid: user.uid,
                         ultimaCompra: new Date().toISOString()
@@ -1310,7 +1588,7 @@ window.verHistorial = async function() {
             }
         }
 
-        // ===== PERFIL =====
+        // ===== CARGAR PERFIL PARA EDITAR =====
         async function cargarPerfilParaEditar(user) {
             try {
                 const docRef = doc(db, "usuarios", user.uid);
@@ -1321,25 +1599,29 @@ window.verHistorial = async function() {
                     document.getElementById('perfilNombre').value = data.nombre || '';
                     document.getElementById('perfilIglesia').value = data.iglesia || '';
                     
-                    if (data.foto && data.foto.startsWith('http')) {
-                        document.getElementById('perfilPreview').src = data.foto;
-                    } else {
-                        document.getElementById('perfilPreview').src = `https://ui-avatars.com/api/?name=${data.nombre || 'Usuario'}&background=000&color=fff&size=80`;
+                    // Cargar foto en el modal de edición
+                    let fotoUrl = `https://ui-avatars.com/api/?name=${data.nombre || 'Usuario'}&background=000&color=fff&size=80`;
+                    if (data.foto && data.foto.startsWith('data:image')) {
+                        fotoUrl = data.foto;
+                    } else if (data.foto && data.foto.startsWith('http')) {
+                        fotoUrl = data.foto;
                     }
+                    document.getElementById('perfilPreview').src = fotoUrl;
                 }
             } catch (error) {
                 console.error('❌ Error:', error);
             }
         }
 
-        window.guardarPerfil = async function() {
+        // ===== GUARDAR PERFIL =====
+        async function guardarPerfil() {
             if (!currentUser) return;
             
             const nombre = document.getElementById('perfilNombre').value.trim();
             const iglesia = document.getElementById('perfilIglesia').value.trim();
             
             if (!nombre) {
-                alert('❌ Por favor, ingresa cómo quieres que te llamen');
+                mostrarAlerta('warning', 'Campo requerido', 'Por favor, ingresa cómo quieres que te llamen.');
                 return;
             }
             
@@ -1354,59 +1636,769 @@ window.verHistorial = async function() {
                 document.getElementById('saludoContainer').classList.remove('hidden');
                 document.getElementById('saludoNombre').textContent = nombre;
                 
-                alert('✅ Perfil actualizado correctamente');
+                mostrarAlerta('success', '¡Perfil actualizado!', 'Tu perfil ha sido guardado correctamente.');
                 document.getElementById('perfilModal').classList.add('hidden');
                 location.reload();
             } catch (error) {
                 console.error('❌ Error:', error);
-                alert('❌ Error al guardar perfil: ' + error.message);
-            }
-        };
-
-        async function subirFotoPerfil(file) {
-            if (!currentUser) return;
-            
-            try {
-                const storageRef = ref(storage, `perfiles/${currentUser.uid}/foto.jpg`);
-                await uploadBytes(storageRef, file);
-                const url = await getDownloadURL(storageRef);
-                
-                await updateDoc(doc(db, "usuarios", currentUser.uid), {
-                    foto: url
-                });
-                
-                document.getElementById('perfilPreview').src = url;
-                document.getElementById('userProfilePic').src = url;
-                document.getElementById('userProfilePicMobile').src = url;
-                
-                alert('✅ Foto de perfil actualizada');
-            } catch (error) {
-                console.error('❌ Error al subir foto:', error);
-                alert('❌ Error al subir foto: ' + error.message);
+                mostrarAlerta('error', 'Error al guardar', 'Ocurrió un error al guardar tu perfil. Por favor, inténtalo de nuevo.');
             }
         }
 
-        // ===== AUTH STATE =====
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                console.log('👤 Usuario autenticado:', user.email);
-                cargarPerfilUsuario(user);
-            } else {
-                currentUser = null;
-                console.log('👤 Usuario no autenticado');
-                document.getElementById('userLoggedIn').classList.add('hidden');
-                document.getElementById('userLoggedOut').classList.remove('hidden');
-                document.getElementById('userLoggedInMobile').classList.add('hidden');
-                document.getElementById('userLoggedOutMobile').classList.remove('hidden');
+        // ===== ABRIR PERFIL =====
+        window.abrirPerfil = function() {
+            if (!currentUser) {
+                mostrarAlerta('warning', 'Inicia sesión', 'Por favor, inicia sesión para editar tu perfil.');
+                window.abrirLogin();
+                return;
+            }
+            cargarPerfilParaEditar(currentUser);
+            document.getElementById('perfilModal').classList.remove('hidden');
+        };
+
+        // ===== CERRAR PERFIL =====
+        window.cerrarPerfil = function() {
+            document.getElementById('perfilModal').classList.add('hidden');
+        };
+
+        // ===== CERRAR HISTORIAL =====
+        window.cerrarHistorial = function() {
+            document.getElementById('historialModal').classList.add('hidden');
+        };
+
+        // ===== CARGAR HISTORIAL =====
+        async function cargarHistorial(uid) {
+            try {
+                await setDoc(doc(db, "compras", uid), {
+                    uid: uid,
+                    ultimaCompra: new Date().toISOString()
+                }, { merge: true });
                 
-                const cartLocal = JSON.parse(localStorage.getItem('cart')) || [];
-                if (cartLocal.length > 0) {
-                    carritoData = cartLocal;
-                    actualizarUIcarrito();
+                const q = query(
+                    collection(db, "compras", uid, "items"),
+                    orderBy("fecha", "desc")
+                );
+                const querySnapshot = await getDocs(q);
+                historialCompras = [];
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    historialCompras.push({ id: doc.id, ...data });
+                });
+                
+                console.log('📜 Historial cargado:', historialCompras.length, 'compras');
+                return historialCompras;
+            } catch (error) {
+                console.error('❌ Error al cargar historial:', error);
+                return [];
+            }
+        }
+
+        // ===== ACTUALIZAR UI CARRITO =====
+        function actualizarUIcarrito() {
+            const stored = localStorage.getItem('cart');
+            const cart = stored ? JSON.parse(stored) : [];
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
+            
+            let descuentoTotalCalculado = 0;
+            const cuponesStored = localStorage.getItem('cuponesAplicados');
+            if (cuponesStored) {
+                cuponesAplicados = JSON.parse(cuponesStored);
+                const descuentoStored = localStorage.getItem('descuentoTotal');
+                if (descuentoStored) {
+                    descuentoTotalCalculado = parseInt(descuentoStored) || 0;
                 }
             }
+            
+            const total = Math.max(0, subtotal - descuentoTotalCalculado);
+            
+            const count = cart.reduce((sum, item) => sum + (item.cantidad || 1), 0);
+            document.getElementById('cartCount').textContent = count;
+            document.getElementById('cartCountFloat').textContent = count;
+            
+            document.getElementById('cartSubtotal').textContent = `$${subtotal}`;
+            
+            const descuentoRow = document.getElementById('descuentoRow');
+            if (descuentoTotalCalculado > 0) {
+                descuentoRow.classList.remove('hidden');
+                document.getElementById('cartDescuento').textContent = `-$${descuentoTotalCalculado}`;
+            } else {
+                descuentoRow.classList.add('hidden');
+            }
+            
+            document.getElementById('cartTotal').textContent = `$${total}`;
+            
+            const itemsContainer = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-gray-400 text-xs sm:text-sm text-center py-6 sm:py-8">Tu carrito está vacío</p>`;
+                return;
+            }
+            
+            itemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item flex items-center gap-3 sm:gap-4 py-2 sm:py-3 border-b border-gray-50">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                        <img src="./IMAGES/${item.imagen}" alt="${item.nombre}" class="w-8 h-8 sm:w-12 sm:h-12 object-contain">
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-gray-900 text-xs sm:text-sm font-medium truncate">${item.nombre}</p>
+                        <p class="text-gray-400 text-[10px] sm:text-xs">$${item.precio} x ${item.cantidad || 1}</p>
+                        ${item.talla ? `<p class="text-gray-400 text-[9px]">Talla: ${item.talla}</p>` : ''}
+                        ${item.color ? `<p class="text-gray-400 text-[9px]">Color: ${item.color}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="text-gray-900 font-semibold text-xs sm:text-sm">$${(item.precio * (item.cantidad || 1))}</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-gray-300 hover:text-red-500 transition">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== FUNCIONES DEL CARRITO =====
+       window.addToCart = function(id) {
+    const producto = window.productos.find(p => p.id === id);
+    if (!producto) return;
+    
+    const stored = localStorage.getItem('cart');
+    let cart = stored ? JSON.parse(stored) : [];
+    
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+        existing.cantidad = (existing.cantidad || 1) + 1;
+    } else {
+        cart.push({ ...producto, cantidad: 1 });
+    }
+    
+    localStorage.setItem('cart', JSON.stringify(cart));
+    actualizarUIcarrito();
+    
+    // ✅ SI HAY USUARIO, GUARDAR EN FIRESTORE
+    if (currentUser) {
+        guardarCarritoEnFirestore();
+    }
+    
+    const btn = document.querySelector(`[data-product-id="${id}"]`);
+    if (btn) {
+        btn.textContent = '✓ Añadido';
+        btn.classList.remove('btn-outline');
+        btn.classList.add('bg-gray-900', 'text-white', 'border-gray-900');
+        setTimeout(() => {
+            btn.textContent = 'Añadir';
+            btn.classList.add('btn-outline');
+            btn.classList.remove('bg-gray-900', 'text-white', 'border-gray-900');
+        }, 1500);
+    }
+};
+
+        window.removeFromCart = function(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            // ✅ ACTUALIZAR EN FIRESTORE
+            if (currentUser) {
+                guardarCarritoEnFirestore();
+            }
+            
+            actualizarUIcarrito();
+        };
+
+        window.toggleCart = function() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('cart-sidebar-open');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('cart-sidebar-open') ? 'hidden' : 'auto';
+        };
+
+        // ===== CHECKOUT =====
+        window.checkoutWhatsApp = async function() {
+            const stored = localStorage.getItem('cart');
+            const cart = stored ? JSON.parse(stored) : [];
+            
+            if (cart.length === 0) {
+                mostrarAlerta('warning', 'Carrito vacío', 'Tu carrito está vacío. Agrega productos antes de enviar un pedido.');
+                return;
+            }
+            
+            if (!currentUser) {
+                mostrarAlerta('warning', 'Inicia sesión', 'Por favor, inicia sesión para realizar tu pedido.');
+                window.abrirLogin();
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.precio * (item.cantidad || 1)), 0);
+            
+            let descuentoTotalAplicado = 0;
+            const cuponesUsados = [];
+            
+            for (const codigo of cuponesAplicados) {
+                try {
+                    const q = query(
+                        collection(db, "cupones"),
+                        where("codigo", "==", codigo),
+                        where("activo", "==", true)
+                    );
+                    const querySnapshot = await getDocs(q);
+                    if (!querySnapshot.empty) {
+                        const data = querySnapshot.docs[0].data();
+                        const docId = querySnapshot.docs[0].id;
+                        descuentoTotalAplicado += data.descuento;
+                        cuponesUsados.push({
+                            codigo: codigo,
+                            descuento: data.descuento,
+                            id: docId
+                        });
+                    }
+                } catch (error) {
+                    console.error('❌ Error al obtener cupón:', error);
+                }
+            }
+            
+            const totalConDescuento = Math.max(0, total - descuentoTotalAplicado);
+            
+            const productosConDescuento = cart.map(item => {
+                const subtotal = item.precio * (item.cantidad || 1);
+                const porcentaje = total > 0 ? subtotal / total : 0;
+                const descuentoProporcional = descuentoTotalAplicado * porcentaje;
+                const precioConDescuento = Math.round((subtotal - descuentoProporcional) / (item.cantidad || 1));
+                
+                return {
+                    id: item.id,
+                    nombre: item.nombre,
+                    precioOriginal: item.precio,
+                    precioConDescuento: precioConDescuento,
+                    cantidad: item.cantidad || 1,
+                    imagen: item.imagen,
+                    talla: item.talla || '',
+                    color: item.color || '',
+                    subtotal: subtotal,
+                    subtotalConDescuento: Math.round(subtotal - descuentoProporcional)
+                };
+            });
+            
+            let pedidoGuardado = false;
+            try {
+                const pedidoRef = collection(db, "pedidos");
+                await addDoc(pedidoRef, {
+                    usuarioId: currentUser.uid,
+                    nombreUsuario: currentUserData?.nombre || 'Usuario',
+                    email: currentUser.email,
+                    productos: productosConDescuento.map(p => ({
+                        id: p.id,
+                        nombre: p.nombre,
+                        precioOriginal: p.precioOriginal,
+                        precio: p.precioConDescuento,
+                        cantidad: p.cantidad,
+                        imagen: p.imagen,
+                        talla: p.talla,
+                        color: p.color,
+                        subtotal: p.subtotal,
+                        subtotalConDescuento: p.subtotalConDescuento
+                    })),
+                    totalOriginal: total,
+                    descuento: descuentoTotalAplicado,
+                    totalConDescuento: totalConDescuento,
+                    cuponesUsados: cuponesUsados,
+                    fecha: new Date().toISOString(),
+                    estado: "pendiente",
+                    fechaConfirmacion: null
+                });
+                pedidoGuardado = true;
+                console.log('✅ Pedido guardado con descuentos aplicados por producto');
+            } catch (error) {
+                console.error('❌ Error al guardar pedido:', error);
+                mostrarAlerta('error', 'Error al guardar', 'Ocurrió un error al guardar tu pedido. Por favor, inténtalo de nuevo.');
+                return;
+            }
+            
+            if (!pedidoGuardado) return;
+            
+            for (const cupon of cuponesUsados) {
+                try {
+                    const cuponRef = doc(db, "cupones", cupon.id);
+                    await updateDoc(cuponRef, {
+                        usos: increment(1),
+                        usuariosUsados: arrayUnion(currentUser.uid)
+                    });
+                    console.log(`✅ Cupón ${cupon.codigo} marcado como usado`);
+                } catch (error) {
+                    console.error('❌ Error al marcar cupón:', error);
+                }
+            }
+            
+            localStorage.removeItem('cuponesAplicados');
+            localStorage.removeItem('descuentoTotal');
+            cuponesAplicados = [];
+            descuentoTotal = 0;
+            
+            let mensaje = '🛒 *Nuevo pedido EJL Merch*\n\n';
+            
+            productosConDescuento.forEach((item, index) => {
+                mensaje += `${index + 1}. ${item.nombre} x${item.cantidad} = $${item.subtotalConDescuento}`;
+                if (item.talla) mensaje += ` (Talla: ${item.talla})`;
+                if (item.color) mensaje += ` (Color: ${item.color})`;
+                if (item.precioOriginal !== item.precioConDescuento) {
+                    mensaje += ` (Original: $${item.precioOriginal} → Con descuento: $${item.precioConDescuento})`;
+                }
+                mensaje += `\n`;
+            });
+            
+            mensaje += `\n━━━━━━━━━━━━━━━━━━\n`;
+            mensaje += `💰 *Total original: $${total}*\n`;
+            if (descuentoTotalAplicado > 0) {
+                mensaje += `💸 *Descuento: -$${descuentoTotalAplicado}*\n`;
+                mensaje += `🔹 *Cupones usados:* ${cuponesUsados.map(c => c.codigo).join(', ')}\n`;
+                mensaje += `🛒 *Total a pagar: $${totalConDescuento}*\n`;
+            }
+            mensaje += `\n👤 *Cliente:* ${currentUserData?.nombre || 'Usuario'}\n`;
+            mensaje += `📧 *Email:* ${currentUser.email}\n\n`;
+            mensaje += `📦 *¿Cómo quieres recibir tu pedido?*\n`;
+            mensaje += `(Envío o recoger en iglesia)\n\n`;
+            mensaje += `📱 *Déjanos tu teléfono:*\n\n`;
+            mensaje += `_Este mensaje es automático. Un líder te contactará para confirmar._`;
+            
+            const url = `https://wa.me/527712077884?text=${encodeURIComponent(mensaje)}`;
+            
+            try {
+                const newWindow = window.open(url, '_blank');
+                if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    window.location.href = url;
+                }
+            } catch (error) {
+                console.error('❌ Error al abrir WhatsApp:', error);
+                navigator.clipboard.writeText(url).then(() => {
+                    mostrarAlerta('success', 'Enlace copiado', 'El enlace de WhatsApp ha sido copiado al portapapeles.');
+                });
+            }
+            
+            localStorage.removeItem('cart');
+            // ✅ Limpiar carrito en Firestore después de comprar
+            if (currentUser) {
+                await setDoc(doc(db, "carritos", currentUser.uid), {
+                    uid: currentUser.uid,
+                    items: [],
+                    actualizado: new Date().toISOString()
+                }, { merge: true });
+                console.log('🗑️ Carrito limpiado en Firestore');
+            }
+            actualizarUIcarrito();
+            if (window.filterProducts) {
+                window.filterProducts();
+            }
+            
+            mostrarAlerta('success', '¡Pedido enviado!', 'Tu pedido ha sido enviado correctamente. Un líder se pondrá en contacto contigo para confirmar.');
+        };
+
+        // ===== CUPONES =====
+        function cargarCuponesDesdeLocal() {
+            const stored = localStorage.getItem('cuponesAplicados');
+            if (stored) {
+                cuponesAplicados = JSON.parse(stored);
+                const descuentoStored = localStorage.getItem('descuentoTotal');
+                if (descuentoStored) {
+                    descuentoTotal = parseInt(descuentoStored) || 0;
+                }
+                actualizarCuponesUI();
+            }
+        }
+
+        function actualizarCuponesUI() {
+            const container = document.getElementById('cuponesAplicados');
+            if (!container) return;
+            
+            if (cuponesAplicados.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            container.innerHTML = cuponesAplicados.map(codigo => `
+                <div class="flex items-center justify-between bg-emerald-500/10 px-3 py-1 rounded-lg border border-emerald-500/20">
+                    <span class="text-emerald-600 text-xs font-medium">${codigo}</span>
+                    <button onclick="quitarCupon('${codigo}')" class="text-gray-400 hover:text-red-500 transition text-xs">
+                        ✕
+                    </button>
+                </div>
+            `).join('');
+        }
+
+       window.aplicarCupon = async function() {
+    const input = document.getElementById('codigoDescuento');
+    const mensaje = document.getElementById('mensajeCupon');
+    const codigo = input.value.trim().toUpperCase();
+    
+    if (!codigo) {
+        mensaje.textContent = '⚠️ Ingresa un código';
+        mensaje.className = 'text-xs mt-1 text-amber-500';
+        mensaje.classList.remove('hidden');
+        return;
+    }
+    
+    if (cuponesAplicados.includes(codigo)) {
+        mensaje.textContent = '⚠️ Este código ya lo aplicaste';
+        mensaje.className = 'text-xs mt-1 text-amber-500';
+        mensaje.classList.remove('hidden');
+        return;
+    }
+    
+    try {
+        const q = query(
+            collection(db, "cupones"),
+            where("codigo", "==", codigo),
+            where("activo", "==", true)
+        );
+        const querySnapshot = await getDocs(q);
+        
+        if (querySnapshot.empty) {
+            mensaje.textContent = '❌ Código inválido o expirado';
+            mensaje.className = 'text-xs mt-1 text-red-500';
+            mensaje.classList.remove('hidden');
+            return;
+        }
+        
+        const docSnap = querySnapshot.docs[0];
+        const data = docSnap.data();
+        
+        // ============================================================
+        // ✅ NUEVA VALIDACIÓN PARA CUPÓN ACUMULADO ($4,000 → $999.99)
+        // ============================================================
+        if (data.tipo === 'acumulado') {
+            // Verificar que el usuario esté logueado
+            if (!currentUser) {
+                mensaje.textContent = '⚠️ Inicia sesión para usar este cupón';
+                mensaje.className = 'text-xs mt-1 text-amber-500';
+                mensaje.classList.remove('hidden');
+                return;
+            }
+            
+            // Verificar que no lo haya usado antes
+            if (data.usuariosUsados && data.usuariosUsados.includes(currentUser.uid)) {
+                mensaje.textContent = '❌ Ya canjeaste este cupón de acumulación';
+                mensaje.className = 'text-xs mt-1 text-red-500';
+                mensaje.classList.remove('hidden');
+                return;
+            }
+            
+            // Calcular el total acumulado de compras del usuario
+            try {
+                const historialRef = collection(db, "compras", currentUser.uid, "items");
+                const historialSnap = await getDocs(historialRef);
+                
+                let totalAcumulado = 0;
+                historialSnap.forEach((doc) => {
+                    const compra = doc.data();
+                    totalAcumulado += compra.total || 0;
+                });
+                
+                const minCompras = data.minCompras || 4000;
+                
+                if (totalAcumulado < minCompras) {
+                    const faltante = minCompras - totalAcumulado;
+                    mensaje.textContent = `❌ Necesitas acumular $${minCompras} en compras. Te faltan $${faltante}`;
+                    mensaje.className = 'text-xs mt-1 text-amber-500';
+                    mensaje.classList.remove('hidden');
+                    return;
+                }
+                
+                console.log(`✅ Usuario ha acumulado $${totalAcumulado} de $${minCompras} requeridos`);
+                
+            } catch (error) {
+                console.error('❌ Error al verificar historial:', error);
+                mensaje.textContent = '❌ Error al verificar tu historial de compras';
+                mensaje.className = 'text-xs mt-1 text-red-500';
+                mensaje.classList.remove('hidden');
+                return;
+            }
+        }
+        
+        // ============================================================
+        // VALIDACIÓN PARA PRIMERA COMPRA (EJL15)
+        // ============================================================
+        if (data.tipo === 'primera_compra' && currentUser) {
+            if (data.usuariosUsados && data.usuariosUsados.includes(currentUser.uid)) {
+                mensaje.textContent = '❌ Ya usaste este código en tu primera compra';
+                mensaje.className = 'text-xs mt-1 text-red-500';
+                mensaje.classList.remove('hidden');
+                return;
+            }
+        }
+        
+        // ============================================================
+        // VALIDACIÓN DE USOS GLOBALES
+        // ============================================================
+        if (data.usos >= data.maxUsos) {
+            mensaje.textContent = '❌ Este código ya fue usado';
+            mensaje.className = 'text-xs mt-1 text-red-500';
+            mensaje.classList.remove('hidden');
+            return;
+        }
+        
+        // ============================================================
+        // APLICAR DESCUENTO
+        // ============================================================
+        cuponesAplicados.push(codigo);
+        descuentoTotal += data.descuento;
+        localStorage.setItem('cuponesAplicados', JSON.stringify(cuponesAplicados));
+        localStorage.setItem('descuentoTotal', descuentoTotal.toString());
+        
+        actualizarCuponesUI();
+        actualizarUIcarrito();
+        
+        mensaje.textContent = `✅ Código "${codigo}" aplicado ($${data.descuento} de descuento)`;
+        mensaje.className = 'text-xs mt-1 text-emerald-500';
+        mensaje.classList.remove('hidden');
+        input.value = '';
+        
+    } catch (error) {
+        console.error('❌ Error al aplicar cupón:', error);
+        mensaje.textContent = '❌ Error al validar el código: ' + error.message;
+        mensaje.className = 'text-xs mt-1 text-red-500';
+        mensaje.classList.remove('hidden');
+    }
+};
+
+        window.quitarCupon = function(codigo) {
+            cuponesAplicados = cuponesAplicados.filter(c => c !== codigo);
+            descuentoTotal = 0;
+            localStorage.setItem('cuponesAplicados', JSON.stringify(cuponesAplicados));
+            localStorage.setItem('descuentoTotal', descuentoTotal.toString());
+            actualizarCuponesUI();
+            actualizarUIcarrito();
+        };
+
+        // ===== VER HISTORIAL =====
+        window.verHistorial = async function() {
+            if (!currentUser) {
+                mostrarAlerta('warning', 'Inicia sesión', 'Por favor, inicia sesión para ver tu historial de compras.');
+                window.abrirLogin();
+                return;
+            }
+            
+            try {
+                const q = query(
+                    collection(db, "compras", currentUser.uid, "items"),
+                    orderBy("fecha", "desc")
+                );
+                const querySnapshot = await getDocs(q);
+                historialCompras = [];
+                
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    historialCompras.push({ id: doc.id, ...data });
+                });
+                
+                console.log('📜 Historial cargado:', historialCompras.length, 'compras');
+                
+                const modal = document.getElementById('historialModal');
+                const content = document.getElementById('historialContent');
+                
+                if (historialCompras.length === 0) {
+                    content.innerHTML = `
+                        <div class="text-center py-8">
+                            <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path>
+                            </svg>
+                            <p class="text-gray-500 text-lg font-light">Aún no tienes compras</p>
+                            <p class="text-gray-400 text-sm">¡Explora la tienda y haz tu primer pedido!</p>
+                        </div>
+                    `;
+                } else {
+                    content.innerHTML = historialCompras.map(compra => {
+                        const tieneDescuento = compra.descuento && compra.descuento > 0;
+                        const totalMostrar = compra.totalConDescuento || compra.total;
+                        
+                        return `
+                        <div class="glass p-4 rounded-xl border border-gray-100/50">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <p class="text-gray-900 font-medium text-sm">${new Date(compra.fecha).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+                                    <p class="text-gray-500 text-xs">${new Date(compra.fecha).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}</p>
+                                    ${compra.pedidoId ? `<p class="text-gray-400 text-[10px]">Pedido #${compra.pedidoId.slice(0,8)}</p>` : ''}
+                                </div>
+                                <div class="text-right">
+                                    ${tieneDescuento ? `
+                                        <p class="text-gray-400 text-xs line-through">$${compra.total}</p>
+                                        <p class="text-gray-900 font-bold text-lg">$${totalMostrar}</p>
+                                        <span class="text-emerald-500 text-[10px]">-$${compra.descuento}</span>
+                                    ` : `
+                                        <p class="text-gray-900 font-bold text-lg">$${compra.total}</p>
+                                    `}
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-1">
+                                ${compra.productos.map(p => `
+                                    <span class="text-[10px] bg-gray-100 px-2 py-0.5 rounded-full text-gray-600">
+                                        ${p.nombre} ×${p.cantidad || 1}
+                                        ${p.precioOriginal && p.precioOriginal !== p.precio ? 
+                                            `<span class="text-emerald-500"> ($${p.precio})</span>` : 
+                                            ''
+                                        }
+                                    </span>
+                                `).join('')}
+                            </div>
+                            ${compra.cuponesUsados && compra.cuponesUsados.length > 0 ? `
+                                <div class="mt-2 flex flex-wrap gap-1">
+                                    ${compra.cuponesUsados.map(c => `
+                                        <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">${c.codigo}</span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            <div class="mt-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span class="text-[10px] text-emerald-600 font-medium">Completada</span>
+                            </div>
+                        </div>
+                    `}).join('');
+                }
+                
+                modal.classList.remove('hidden');
+                
+            } catch (error) {
+                console.error('❌ Error al cargar historial:', error);
+                mostrarAlerta('error', 'Error al cargar', 'Ocurrió un error al cargar tu historial de compras. Por favor, inténtalo de nuevo.');
+            }
+        };
+
+        // ===== SUBIR FOTO PERFIL =====
+       // ===== SUBIR FOTO DE PERFIL (como base64) =====
+async function subirFotoPerfil(file) {
+    if (!currentUser) {
+        mostrarAlerta('warning', 'Inicia sesión', 'Por favor, inicia sesión para subir una foto de perfil.');
+        return;
+    }
+    
+    try {
+        console.log('📤 Procesando foto...');
+        
+        // 1. Comprimir y convertir a base64
+        const base64 = await comprimirImagen(file);
+        console.log('✅ Base64 generado (tamaño: ~' + Math.round(base64.length / 1024) + ' KB)');
+        
+        // 2. Guardar en Firestore
+        await updateDoc(doc(db, "usuarios", currentUser.uid), {
+            foto: base64
         });
+        
+        // 3. Mostrar en la interfaz
+        document.getElementById('perfilPreview').src = base64;
+        document.getElementById('userProfilePic').src = base64;
+        document.getElementById('userProfilePicMobile').src = base64;
+        
+        mostrarAlerta('success', '¡Foto actualizada!', 'Tu foto de perfil ha sido actualizada correctamente.');
+        console.log('✅ Foto guardada correctamente en Firestore');
+        
+    } catch (error) {
+        console.error('❌ Error:', error);
+        mostrarAlerta('error', 'Error al guardar', 'Ocurrió un error al guardar tu foto de perfil. Por favor, inténtalo de nuevo.');
+    }
+}
+
+// ===== COMPRIMIR IMAGEN A BASE64 =====
+function comprimirImagen(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = function(event) {
+            const img = new Image();
+            img.src = event.target.result;
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const MAX_SIZE = 150; // Reducido de 200 a 150 para que se vea más pequeña
+                let width = img.width;
+                let height = img.height;
+                
+                if (width > height) {
+                    if (width > MAX_SIZE) {
+                        height = Math.round(height * MAX_SIZE / width);
+                        width = MAX_SIZE;
+                    }
+                } else {
+                    if (height > MAX_SIZE) {
+                        width = Math.round(width * MAX_SIZE / height);
+                        height = MAX_SIZE;
+                    }
+                }
+                
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                
+                const base64 = canvas.toDataURL('image/jpeg', 0.7); // Calidad reducida para menor peso
+                resolve(base64);
+            };
+            img.onerror = reject;
+        };
+        reader.onerror = reject;
+    });
+}
+
+// ===== VER FOTO COMPLETA =====
+function verFotoCompleta() {
+    const fotoSrc = document.getElementById('perfilPreview').src;
+    
+    // Si no hay foto o es la de avatar, no hacer nada
+    if (!fotoSrc || fotoSrc.includes('ui-avatars.com')) {
+        mostrarAlerta('info', 'Sin foto', 'Aún no has subido una foto de perfil. Sube una para verla en tamaño completo.');
+        return;
+    }
+    
+    // Crear overlay para ver la foto completa
+    const overlay = document.createElement('div');
+    overlay.className = 'foto-completa-overlay';
+    overlay.onclick = function() { this.remove(); };
+    
+    const img = document.createElement('img');
+    img.src = fotoSrc;
+    img.alt = 'Foto de perfil completa';
+    
+    // Cerrar con ESC
+    document.addEventListener('keydown', function closeOnEsc(e) {
+        if (e.key === 'Escape') {
+            overlay.remove();
+            document.removeEventListener('keydown', closeOnEsc);
+        }
+    });
+    
+    overlay.appendChild(img);
+    document.body.appendChild(overlay);
+}
+
+        // ===== AUTH STATE =====
+onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        currentUser = user;
+        console.log('👤 Usuario autenticado:', user.email);
+        
+        // ✅ CARGAR PERFIL
+        await cargarPerfilUsuario(user);
+        
+        // ✅ SUBIR CARRITO LOCAL A FIRESTORE (SI EXISTE)
+        const localCart = JSON.parse(localStorage.getItem('cart')) || [];
+        if (localCart.length > 0) {
+            await guardarCarritoEnFirestore();
+            console.log('📤 Carrito local subido a Firestore:', localCart.length, 'productos');
+        } else {
+            // Si no hay carrito local, intentar cargar desde Firestore
+            await sincronizarCarrito();
+        }
+        
+    } else {
+        currentUser = null;
+        console.log('👤 Usuario no autenticado');
+        document.getElementById('userLoggedIn').classList.add('hidden');
+        document.getElementById('userLoggedOut').classList.remove('hidden');
+        document.getElementById('userLoggedInMobile').classList.add('hidden');
+        document.getElementById('userLoggedOutMobile').classList.remove('hidden');
+    }
+    
+    actualizarUIcarrito();
+    cargarCuponesDesdeLocal();
+});
 
         // ===== MODAL LOGIN =====
         let isLoginMode = true;
@@ -1486,30 +2478,38 @@ window.verHistorial = async function() {
         window.guardarPerfil = guardarPerfil;
         window.verHistorial = verHistorial;
         window.cerrarHistorial = cerrarHistorial;
-
-        window.carritoData = carritoData;
         window.actualizarUIcarrito = actualizarUIcarrito;
+        window.abrirModalBienvenida = abrirModalBienvenida;
+        window.cerrarModalBienvenida = cerrarModalBienvenida;
+        window.verFotoCompleta = verFotoCompleta;
+        window.mostrarAlerta = mostrarAlerta;
+
+        console.log('✅ Carrito unificado en localStorage con cupones');
     </script>
 
     <!-- ========== TIENDA JAVASCRIPT ========== -->
     <script>
         // ========== PRODUCTOS ==========
         const productos = [
-            { id: 1, nombre: "Playera Dios nos capitaneará", categoria: "playeras", precio: 549, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo" },
-            { id: 2, nombre: "Playera Jesus", categoria: "playeras", precio: 549, stock: true, imagen: "playera2.jpg", etiqueta: null },
-            { id: 3, nombre: "Playera Great is your FAITHFULNESS", categoria: "playeras", precio: 499, stock: true, imagen: "playera3.jpg", etiqueta: "Oferta" },
-            { id: 4, nombre: "Playera The Lord", categoria: "playeras", precio: 599, stock: true, imagen: "playera4.jpg", etiqueta: null },
-            { id: 5, nombre: "Playera Amigos por Siempre", categoria: "playeras", precio: 529, stock: true, imagen: "playera5.jpg", etiqueta: null },
+            // ===== PLAYERAS (con galería para producto.html) =====
+            { id: 1, nombre: "Playera Dios nos capitaneará", categoria: "playeras", precio: 549, stock: true, imagen: "playera1.jpg", etiqueta: "Nuevo", galeria: ["playera1.jpg", "1_delante.jpg", "1_atras.jpg"] },
+            { id: 2, nombre: "Playera Jesus", categoria: "playeras", precio: 549, stock: true, imagen: "playera2.jpg", etiqueta: null, galeria: ["playera2.jpg", "2_delante.jpg", "2_atras.jpg"] },
+            { id: 3, nombre: "Playera Great is your FAITHFULNESS", categoria: "playeras", precio: 499, stock: true, imagen: "playera3.jpg", etiqueta: "Oferta", galeria: ["playera3.jpg", "3_delante.jpg", "3_atras.jpg"] },
+            { id: 4, nombre: "Playera The Lord", categoria: "playeras", precio: 599, stock: true, imagen: "playera4.jpg", etiqueta: null, galeria: ["playera4.jpg", "4_delante.jpg", "4_atras.jpg"] },
+            { id: 5, nombre: "Playera Amigos por Siempre", categoria: "playeras", precio: 529, stock: true, imagen: "playera5.jpg", etiqueta: null, galeria: ["playera5.jpg", "5_delante.jpg", "5_atras.jpg"] },
+            // ===== SUDADERAS =====
             { id: 6, nombre: "Sudadera Jesus", categoria: "sudaderas", precio: 899, stock: true, imagen: "sudadera1.jpg", etiqueta: null },
             { id: 7, nombre: "Sudadera Great is your FAITHFULNESS", categoria: "sudaderas", precio: 650, stock: true, imagen: "sudadera2.jpg", etiqueta: "Destacado" },
             { id: 8, nombre: "Sudadera The Lord", categoria: "sudaderas", precio: 799, stock: true, imagen: "sudadera3.jpg", etiqueta: null },
             { id: 9, nombre: "Sudadera Amigos por Siempre", categoria: "sudaderas", precio: 749, stock: true, imagen: "sudadera4.jpg", etiqueta: null },
-            { id: 10, nombre: "Sudadera Dios nos capitanearáe", categoria: "sudaderas", precio: 829, stock: true, imagen: "sudadera5.jpg", etiqueta: null },
+            { id: 10, nombre: "Sudadera Dios nos capitaneará", categoria: "sudaderas", precio: 829, stock: true, imagen: "sudadera5.jpg", etiqueta: null },
+            // ===== GORRAS =====
             { id: 11, nombre: "Gorra The Lord", categoria: "gorras", precio: 280, stock: true, imagen: "gorra1.jpg", etiqueta: null },
             { id: 12, nombre: "Gorra Jesus", categoria: "gorras", precio: 299, stock: true, imagen: "gorra2.jpg", etiqueta: "Nuevo" },
             { id: 13, nombre: "Gorra Great is your FAITHFULNESS", categoria: "gorras", precio: 320, stock: true, imagen: "gorra3.jpg", etiqueta: null },
             { id: 14, nombre: "Gorra Dios nos capitaneará", categoria: "gorras", precio: 259, stock: true, imagen: "gorra4.jpg", etiqueta: null },
             { id: 15, nombre: "Gorra Amigos por Siempre", categoria: "gorras", precio: 299, stock: true, imagen: "gorra5.jpg", etiqueta: null },
+            // ===== ACCESORIOS =====
             { id: 16, nombre: "Pulsera EJL", categoria: "accesorios", precio: 120, stock: true, imagen: "accesorio3.jpg", etiqueta: null },
             { id: 17, nombre: "Bolsa EJL", categoria: "accesorios", precio: 80, stock: true, imagen: "accesorio2.jpg", etiqueta: null },
             { id: 18, nombre: "Taza EJL", categoria: "accesorios", precio: 180, stock: true, imagen: "accesorio1.jpg", etiqueta: "Nuevo" },
@@ -1523,7 +2523,6 @@ window.verHistorial = async function() {
 
         window.productos = productos;
 
-        // ===== FUNCIONES DE LA TIENDA =====
         function getCategoriaLabel(cat) {
             const labels = { 'playeras': 'Playeras', 'sudaderas': 'Sudaderas', 'gorras': 'Gorras', 'accesorios': 'Accesorios' };
             return labels[cat] || cat;
@@ -1560,42 +2559,42 @@ window.verHistorial = async function() {
             grid.innerHTML = pageItems.map(p => {
                 const etiqStyle = getEtiquetaStyle(p.etiqueta);
                 return `
-                <div class="product-card bg-white rounded-xl sm:rounded-2xl border border-gray-100/80 overflow-hidden shadow-sm relative">
-                    ${p.etiqueta ? `
-                        <span class="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 z-10 text-[9px] sm:text-[10px] font-medium px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 rounded-full ${etiqStyle.bg} ${etiqStyle.text} border ${etiqStyle.border}">
-                            ${p.etiqueta}
-                        </span>
-                    ` : ''}
-                    <div class="relative h-48 sm:h-52 md:h-56 bg-[#f8f9fa] overflow-hidden">
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <div class="absolute w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 bg-gray-100/40 rounded-full blur-2xl -top-20 -right-20 glow"></div>
-                            <div class="absolute w-32 sm:w-36 md:w-40 h-32 sm:h-36 md:h-40 bg-gray-200/30 rounded-full blur-2xl -bottom-10 -left-10 glow"></div>
-                            <img src="./IMAGES/${p.imagen}" alt="${p.nombre}" 
-                                 class="h-28 sm:h-32 md:h-40 object-contain relative z-10 image-wrapper drop-shadow-lg"
-                                 onerror="this.src='./IMAGES/logo.png'">
-                        </div>
-                    </div>
-                    <div class="p-3 sm:p-4 md:p-5">
-                        <div class="flex items-start justify-between">
-                            <div>
-                                <p class="text-gray-400 text-[8px] sm:text-[10px] uppercase tracking-wider font-medium">${getCategoriaLabel(p.categoria)}</p>
-                                <h3 class="text-gray-900 font-medium text-xs sm:text-sm md:text-base mt-0.5">${p.nombre}</h3>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-gray-900 font-semibold text-sm sm:text-base md:text-lg">$${p.precio}</span>
-                            </div>
-                        </div>
-                        <div class="mt-2 sm:mt-3 md:mt-4 flex items-center justify-between">
-                            <div class="flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                <span class="text-emerald-600 text-[10px] sm:text-xs font-medium">Disponible</span>
-                            </div>
-                            <button data-product-id="${p.id}" class="px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-xl btn-outline text-gray-700 text-[10px] sm:text-xs font-medium transition">
-                                Añadir
-                            </button>
-                        </div>
-                    </div>
-                </div>
+<div class="product-card bg-white rounded-xl sm:rounded-2xl border border-gray-100/80 overflow-hidden shadow-sm relative cursor-pointer" onclick="window.location.href='producto.html?id=${p.id}'">
+    ${p.etiqueta ? `
+        <span class="absolute top-2 sm:top-3 md:top-4 left-2 sm:left-3 md:left-4 z-10 text-[9px] sm:text-[10px] font-medium px-1.5 sm:px-2 md:px-3 py-0.5 sm:py-1 rounded-full ${etiqStyle.bg} ${etiqStyle.text} border ${etiqStyle.border}">
+            ${p.etiqueta}
+        </span>
+    ` : ''}
+    <div class="relative h-48 sm:h-52 md:h-56 bg-[#f8f9fa] overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="absolute w-48 sm:w-56 md:w-64 h-48 sm:h-56 md:h-64 bg-gray-100/40 rounded-full blur-2xl -top-20 -right-20 glow"></div>
+            <div class="absolute w-32 sm:w-36 md:w-40 h-32 sm:h-36 md:h-40 bg-gray-200/30 rounded-full blur-2xl -bottom-10 -left-10 glow"></div>
+            <img src="./IMAGES/${p.imagen}" alt="${p.nombre}" 
+                 class="w-full h-full object-contain relative z-10 image-wrapper drop-shadow-lg p-0.5"
+                 onerror="this.src='./IMAGES/logo.png'">
+        </div>
+    </div>
+    <div class="p-3 sm:p-4 md:p-5">
+        <div class="flex items-start justify-between">
+            <div>
+                <p class="text-gray-400 text-[8px] sm:text-[10px] uppercase tracking-wider font-medium">${getCategoriaLabel(p.categoria)}</p>
+                <h3 class="text-gray-900 font-medium text-xs sm:text-sm md:text-base mt-0.5">${p.nombre}</h3>
+            </div>
+            <div class="text-right">
+                <span class="text-gray-900 font-semibold text-sm sm:text-base md:text-lg">$${p.precio}</span>
+            </div>
+        </div>
+        <div class="mt-2 sm:mt-3 md:mt-4 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-emerald-600 text-[10px] sm:text-xs font-medium">Disponible</span>
+            </div>
+            <button data-product-id="${p.id}" class="px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 rounded-xl btn-outline text-gray-700 text-[10px] sm:text-xs font-medium transition">
+                Añadir
+            </button>
+        </div>
+    </div>
+</div>
             `}).join('');
 
             renderPagination(products.length, page);
@@ -1939,12 +2938,9 @@ window.verHistorial = async function() {
             }, 300);
         });
 
-        // ===== BANNER =====
         const leyendas = [
             '<span class="text-white font-medium">✦</span> Usa el código <span class="text-white font-medium">EJL15</span> en tu primera compra',
-            '<span class="text-white font-medium">✦</span> Envío gratis en pedidos mayores a <span class="text-white font-medium">$800</span>',
-            '<span class="text-white font-medium">✦</span> 15% de descuento en tu segunda compra con código <span class="text-white font-medium">EJL20</span>',
-            '<span class="text-white font-medium">✦</span> Lleva <span class="text-white font-medium">2 playeras</span> y obtén un 10% extra',
+            '<span class="text-white font-medium">✦</span> Acumula $4,000 en compras y canjea <span class="text-white font-medium">$999.99</span> con <span class="text-white font-medium">EJL20</span>',
             '<span class="text-white font-medium">✦</span> ¡Nuevo diseño! <span class="text-white font-medium">Playera Edición Especial</span> ya disponible'
         ];
 
@@ -1964,7 +2960,23 @@ window.verHistorial = async function() {
             }, 4500);
         }
 
-        // ========== INICIALIZAR ==========
+        // Mostrar video de bienvenida SOLO 2 VECES - DESHABILITADO PARA PRUEBAS
+         setTimeout(() => {
+             let contador = parseInt(localStorage.getItem('merchVideoContador')) || 0;
+             if (contador < 2) {
+                 window.abrirModalBienvenida();
+                 contador++;
+                 localStorage.setItem('merchVideoContador', contador.toString());
+                 console.log(`🎬 Video mostrado ${contador}/2 veces`);
+             }
+         }, 1000);
+
+        document.getElementById('modalBienvenida')?.addEventListener('click', function(e) {
+            if (e.target === this) {
+                window.cerrarModalBienvenida();
+            }
+        });
+
         filterProducts();
 
         window.abrirMenuHamburguesa = abrirMenuHamburguesa;
@@ -1973,6 +2985,26 @@ window.verHistorial = async function() {
         window.bannerNext = bannerNext;
         window.bannerPrev = bannerPrev;
         window.bannerGoTo = bannerGoTo;
+        window.abrirModalBienvenida = function() {
+            const modal = document.getElementById('modalBienvenida');
+            if (modal) {
+                modal.classList.remove('hidden');
+                const video = modal.querySelector('video');
+                if (video) {
+                    video.play().catch(() => {});
+                }
+            }
+        };
+        window.cerrarModalBienvenida = function() {
+            const modal = document.getElementById('modalBienvenida');
+            if (modal) {
+                modal.classList.add('hidden');
+                const video = modal.querySelector('video');
+                if (video) {
+                    video.pause();
+                }
+            }
+        };
     </script>
 </body>
 </html>

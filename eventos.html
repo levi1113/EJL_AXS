@@ -107,32 +107,50 @@
 </head>
 <body class="bg-gray-900">
 
-    <!-- ========== NAVBAR TRANSPARENTE ========== -->
-    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-3 sm:py-4">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center">
-                <!-- Logo / Nombre -->
-                <div class="flex items-center space-x-2">
-                   <div class="w-10 h-10 sm:w-16 sm:h-16">
-                        <img src="./IMAGES/logo.png" alt="Logo EJL" class="w-full h-full object-contain">
-                    </div>
-                    <div>
-                        <a href="index.html" class="text-base sm:text-xl md:text-2xl font-bold tracking-tight logo-text text-white">
-                            EJL<span class="text-indigo-300">.</span>
-                        </a>
-                        <p class="text-[8px] sm:text-[10px] md:text-xs text-white/80 -mt-1 hidden sm:block">Ejército Juvenil Libano</p>
-                    </div>
+ <!-- ========== NAVBAR TRANSPARENTE ========== -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-3 sm:py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center">
+            <!-- Logo / Nombre -->
+            <div class="flex items-center space-x-2">
+               <div class="w-8 h-8 sm:w-10 sm:h-10 md:w-16 md:h-16">
+                    <img src="./IMAGES/logo.png" alt="Logo EJL" class="w-full h-full object-contain" loading="eager" decoding="async" fetchpriority="high">
                 </div>
-                <!-- Enlaces desktop -->
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="index.html" class="nav-link-transparent active text-white">Inicio</a>
-                    <a href="nosotros.html" class="nav-link-transparent text-white">Nosotros</a>
-                    <a href="ubicacion.html" class="nav-link-transparent text-white">Ubicación</a>
-                    <a href="eventos.html" class="nav-link-transparent text-white">Eventos</a>
-                    <a href="galeria.html" class="nav-link-transparent text-white">Galeria</a>
-                    <a href="involucrate.html" class="nav-link-transparent text-white">Involúcrate</a>
+                <div>
+                    <a href="index.html" class="text-sm sm:text-base md:text-xl lg:text-2xl font-bold tracking-tight logo-text text-white">
+                        EJL<span class="text-indigo-300">.</span>
+                    </a>
+                    <p class="text-[8px] sm:text-[10px] md:text-xs text-white/80 -mt-1 hidden sm:block">Ejército Juvenil Libano</p>
                 </div>
-                <!-- Botón móvil -->
+            </div>
+
+            <!-- Enlaces desktop (ocultos en móvil) -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="nav-link-transparent active">Inicio</a>
+                <a href="nosotros.html" class="nav-link-transparent">Nosotros</a>
+                <a href="ubicacion.html" class="nav-link-transparent">Ubicación</a>
+                <a href="eventos.html" class="nav-link-transparent">Eventos</a>
+                <a href="galeria.html" class="nav-link-transparent">Galeria</a>
+                <a href="involucrate.html" class="nav-link-transparent">Involúcrate</a>
+            </div>
+
+            <!-- BOTÓN MERCH (visible en desktop y en móvil) -->
+            <div class="flex items-center gap-2">
+                <!-- Badge Merch para desktop -->
+                <div class="hidden md:flex items-center mx-3">
+                    <a href="merch.html" class="group relative flex items-center gap-3 px-4 py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/15 hover:border-indigo-400/50 transition-all duration-500 hover:bg-indigo-500/10 shadow-lg shadow-transparent hover:shadow-indigo-500/10">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 group-hover:bg-indigo-300 transition-colors duration-500 animate-pulse"></span>
+                        <span class="text-white/80 text-[11px] font-light tracking-[0.2em] uppercase group-hover:text-white transition-colors duration-300">Tienda</span>
+                        <span class="w-px h-4 bg-white/10 group-hover:bg-indigo-400/30 transition-colors duration-500"></span>
+                        <span class="text-white font-medium text-[11px] tracking-[0.15em] uppercase group-hover:text-indigo-300 transition-colors duration-300">Merch</span>
+                        <svg class="w-3.5 h-3.5 text-white/40 group-hover:text-indigo-400 transition-all duration-300 group-hover:translate-x-1 group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                        <span class="absolute -inset-px rounded-full bg-gradient-to-r from-indigo-500/0 via-indigo-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-sm"></span>
+                    </a>
+                </div>
+
+                <!-- Botón hamburguesa -->
                 <div class="md:hidden">
                     <button id="menuBtn" class="text-white focus:outline-none">
                         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -141,17 +159,21 @@
                     </button>
                 </div>
             </div>
-            <!-- Menú móvil -->
-            <div id="mobileMenu" class="md:hidden hidden mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl bg-black/50 backdrop-blur-md">
-                <a href="index.html" class="block py-2 px-3 rounded-md text-white bg-white/20">Inicio</a>
-                <a href="nosotros.html" class="block py-2 px-3 rounded-md text-white hover:bg-white/10">Nosotros</a>
-                <a href="ubicacion.html" class="block py-2 px-3 rounded-md text-white hover:bg-white/10">Ubicación</a>
-                <a href="eventos.html" class="block py-2 px-3 rounded-md text-white hover:bg-white/10">Eventos</a>
-                <a href="galeria.html" class="block py-2 px-3 rounded-md text-white hover:bg-white/10">Galeria</a>
-                <a href="involucrate.html" class="block py-2 px-3 rounded-md text-white hover:bg-white/10">Involúcrate</a>
-            </div>
         </div>
-    </nav>
+
+        <!-- MENÚ MÓVIL (con Merch incluido) -->
+        <div id="mobileMenu" class="md:hidden hidden mt-4 p-4 rounded-2xl bg-black/50 backdrop-blur-md">
+            <a href="index.html" class="block py-2 px-3 rounded-md text-white bg-white/20">Inicio</a>
+            <a href="nosotros.html" class="block py-2 px-3 rounded-md text-white/80 hover:bg-white/10">Nosotros</a>
+            <a href="ubicacion.html" class="block py-2 px-3 rounded-md text-white/80 hover:bg-white/10">Ubicación</a>
+            <a href="eventos.html" class="block py-2 px-3 rounded-md text-white/80 hover:bg-white/10">Eventos</a>
+            <a href="galeria.html" class="block py-2 px-3 rounded-md text-white/80 hover:bg-white/10">Galeria</a>
+            <a href="involucrate.html" class="block py-2 px-3 rounded-md text-white/80 hover:bg-white/10">Involúcrate</a>
+            <!-- Merch en móvil -->
+            <a href="merch.html" class="block py-2 px-3 rounded-md text-indigo-300 hover:bg-white/10 border-t border-white/10 mt-2 pt-2">🛒 Merch</a>
+        </div>
+    </div>
+</nav>
 
     <!-- ========== HERO ========== -->
     <section class="relative pt-28 sm:pt-32 md:pt-40 pb-16 sm:pb-20 md:pb-28 bg-cover bg-center bg-no-repeat" style="background-image: url('./IMAGES/foto41.jpg');">

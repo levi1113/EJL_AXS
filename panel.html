@@ -114,6 +114,18 @@
             box-shadow: 0 8px 24px rgba(16,185,129,0.2);
         }
 
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(239,68,68,0.2);
+        }
+
         .glass-input {
             background: rgba(255,255,255,0.6);
             backdrop-filter: blur(12px);
@@ -165,6 +177,26 @@
         .seleccionado {
             background: rgba(16, 185, 129, 0.08);
             border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .precio-original-tachado {
+            text-decoration: line-through;
+            color: #9ca3af;
+            font-size: 0.7rem;
+        }
+
+        .precio-descuento {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .cupon-tag {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            padding: 0.1rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.6rem;
+            border: 1px solid rgba(16, 185, 129, 0.15);
         }
     </style>
 </head>
@@ -219,7 +251,7 @@
     </section>
 
     <!-- ========== PANEL ADMIN ========== -->
-    <section id="adminPanel" class="hidden py-6 sm:py-8 md:py-12 app-container">
+    <section id="adminPanel" class="hidden py-6 sm:py-8 md:py-12">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             
             <!-- Header -->
@@ -317,8 +349,8 @@
 
     <!-- ========== MODAL DETALLE DEL PEDIDO ========== -->
     <div id="detalleModal" class="fixed inset-0 z-[500] bg-black/40 backdrop-blur-sm flex items-center justify-center hidden">
-        <div class="glass-modal p-6 sm:p-8 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4 sm:mb-6 sticky top-0 bg-white/80 backdrop-blur-sm z-10 py-2">
+        <div class="glass-modal p-4 sm:p-6 md:p-8 w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4 sm:mb-6 sticky top-0 bg-white/80 backdrop-blur-sm z-10 py-2 -mt-2 px-2">
                 <div>
                     <h2 class="text-xl sm:text-2xl font-light text-gray-900">📦 Detalle del pedido</h2>
                     <p class="text-gray-400 text-xs" id="detalleUsuario">Usuario: Cargando...</p>
@@ -330,6 +362,12 @@
                 </button>
             </div>
 
+            <!-- Resumen de descuentos -->
+            <div id="detalleResumen" class="bg-gray-50/50 rounded-xl p-3 mb-4 hidden">
+                <!-- Se genera con JavaScript -->
+            </div>
+
+            <!-- Productos -->
             <div id="detalleProductos" class="space-y-3 mb-4">
                 <!-- Se genera con JavaScript -->
             </div>
@@ -357,10 +395,25 @@
         }
     </script>
 
-   <script type="module">
+    <script type="module">
         import { initializeApp } from 'firebase';
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'firebase/auth';
-        import { getFirestore, doc, getDoc, collection, query, where, orderBy, getDocs, updateDoc, onSnapshot, addDoc } from 'firebase/firestore';
+        import { 
+            getFirestore, 
+            doc, 
+            getDoc, 
+            collection, 
+            query, 
+            where, 
+            orderBy, 
+            getDocs, 
+            updateDoc, 
+            onSnapshot, 
+            addDoc,
+            deleteDoc,
+            increment,
+            arrayUnion
+        } from 'firebase/firestore';
 
         const firebaseConfig = {
             apiKey: "AIzaSyAddoknO4HnsYdxH7HmfG8aqxqfGggF-HA",
@@ -593,7 +646,11 @@
                 return;
             }
 
-            container.innerHTML = pedidosPendientes.map(p => `
+            container.innerHTML = pedidosPendientes.map(p => {
+                const tieneDescuento = p.descuento && p.descuento > 0;
+                const totalMostrar = p.totalConDescuento || p.total;
+                
+                return `
                 <div class="pedido-item" onclick="verDetalle('${p.id}')">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex-1 min-w-0">
@@ -609,10 +666,19 @@
                                     <span class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded text-[9px]">${prod.nombre} ×${prod.cantidad || 1}</span>
                                 `).join('')}
                             </div>
-                            <p class="text-gray-400 text-[10px] mt-1">🛒 ${p.productos.length} productos</p>
+                            ${tieneDescuento ? `
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-gray-400 text-[10px] line-through">$${p.total}</span>
+                                    <span class="text-emerald-600 text-xs font-medium">$${p.totalConDescuento}</span>
+                                    <span class="cupon-tag">-$${p.descuento}</span>
+                                    ${p.cuponesUsados ? p.cuponesUsados.map(c => `<span class="cupon-tag">${c.codigo}</span>`).join('') : ''}
+                                </div>
+                            ` : `
+                                <p class="text-gray-400 text-[10px] mt-1">🛒 ${p.productos.length} productos</p>
+                            `}
                         </div>
                         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                            <span class="font-bold text-gray-900 text-sm">$${p.total}</span>
+                            <span class="font-bold text-gray-900 text-sm">$${totalMostrar}</span>
                             <button onclick="event.stopPropagation(); verDetalle('${p.id}')" 
                                     class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-blue-500/10 text-blue-600 text-[10px] sm:text-xs font-medium hover:bg-blue-500/20 transition">
                                 📋 Ver
@@ -620,7 +686,7 @@
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         // ===== RENDER PARCIALES =====
@@ -635,7 +701,13 @@
                 return;
             }
 
-            container.innerHTML = pedidosParciales.map(p => `
+            container.innerHTML = pedidosParciales.map(p => {
+                const confirmados = p.productos.filter(prod => prod.confirmado);
+                const totalConfirmado = confirmados.reduce((sum, prod) => sum + (prod.precio * (prod.cantidad || 1)), 0);
+                const tieneDescuento = p.descuento && p.descuento > 0;
+                const totalMostrar = p.totalConDescuento || p.total;
+
+                return `
                 <div class="pedido-item opacity-80 hover:opacity-100" onclick="verDetalle('${p.id}')">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex-1 min-w-0">
@@ -647,21 +719,34 @@
                             </div>
                             <p class="text-gray-500 text-xs">${p.email || 'Sin email'}</p>
                             <div class="flex flex-wrap gap-1 mt-1.5">
-                                ${p.productos.filter(prod => prod.confirmado).map(prod => `
-                                    <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-[9px]">✅ ${prod.nombre} ×${prod.cantidad || 1}</span>
-                                `).join('')}
-                                ${p.productos.filter(prod => !prod.confirmado).map(prod => `
-                                    <span class="bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded text-[9px] line-through">${prod.nombre} ×${prod.cantidad || 1}</span>
+                                ${p.productos.map(prod => `
+                                    ${prod.confirmado ? 
+                                        `<span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-[9px]">✅ ${prod.nombre} ×${prod.cantidad || 1}</span>` :
+                                        `<span class="bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded text-[9px] line-through">${prod.nombre} ×${prod.cantidad || 1}</span>`
+                                    }
                                 `).join('')}
                             </div>
+                            ${tieneDescuento ? `
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-gray-400 text-[10px] line-through">$${p.total}</span>
+                                    <span class="text-emerald-600 text-xs font-medium">$${p.totalConDescuento}</span>
+                                    <span class="cupon-tag">-$${p.descuento}</span>
+                                </div>
+                            ` : ''}
                         </div>
                         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                            <span class="font-bold text-gray-900 text-sm">$${p.productos.filter(prod => prod.confirmado).reduce((sum, prod) => sum + (prod.precio * (prod.cantidad || 1)), 0)}</span>
-                            <span class="text-gray-400 text-[10px]">de $${p.total}</span>
+                            <div class="text-right">
+                                <span class="font-bold text-gray-900 text-sm">$${totalConfirmado}</span>
+                                <span class="text-gray-400 text-[10px] block">de $${totalMostrar}</span>
+                            </div>
+                            <button onclick="event.stopPropagation(); verDetalle('${p.id}')" 
+                                    class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-blue-500/10 text-blue-600 text-[10px] sm:text-xs font-medium hover:bg-blue-500/20 transition">
+                                📋 Ver
+                            </button>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         // ===== RENDER COMPLETADOS =====
@@ -676,7 +761,11 @@
                 return;
             }
 
-            container.innerHTML = pedidosCompletados.map(p => `
+            container.innerHTML = pedidosCompletados.map(p => {
+                const tieneDescuento = p.descuento && p.descuento > 0;
+                const totalMostrar = p.totalConDescuento || p.total;
+
+                return `
                 <div class="pedido-item opacity-70 hover:opacity-100">
                     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div class="flex-1 min-w-0">
@@ -685,6 +774,7 @@
                                 <span class="badge-completado">Completado</span>
                                 <span class="text-gray-400 text-[10px]">${new Date(p.fecha).toLocaleDateString('es-MX')}</span>
                                 <span class="text-gray-400 text-[10px]">${new Date(p.fecha).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}</span>
+                                ${p.fechaConfirmacion ? `<span class="text-gray-400 text-[9px]">✓ ${new Date(p.fechaConfirmacion).toLocaleDateString('es-MX')}</span>` : ''}
                             </div>
                             <p class="text-gray-500 text-xs">${p.email || 'Sin email'}</p>
                             <div class="flex flex-wrap gap-1 mt-1.5">
@@ -692,14 +782,22 @@
                                     <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-[9px]">✅ ${prod.nombre} ×${prod.cantidad || 1}</span>
                                 `).join('')}
                             </div>
+                            ${tieneDescuento ? `
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-gray-400 text-[10px] line-through">$${p.total}</span>
+                                    <span class="text-emerald-600 text-xs font-medium">$${p.totalConDescuento}</span>
+                                    <span class="cupon-tag">-$${p.descuento}</span>
+                                    ${p.cuponesUsados ? p.cuponesUsados.map(c => `<span class="cupon-tag">${c.codigo}</span>`).join('') : ''}
+                                </div>
+                            ` : ''}
                         </div>
                         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                            <span class="font-bold text-gray-900 text-sm">$${p.total}</span>
+                            <span class="font-bold text-gray-900 text-sm">$${totalMostrar}</span>
                             <span class="text-emerald-500 text-xs font-medium">✅ Completado</span>
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `}).join('');
         }
 
         // ===== VER DETALLE DEL PEDIDO =====
@@ -708,6 +806,7 @@
             const modal = document.getElementById('detalleModal');
             const productosContainer = document.getElementById('detalleProductos');
             const usuarioInfo = document.getElementById('detalleUsuario');
+            const resumenContainer = document.getElementById('detalleResumen');
 
             try {
                 const pedidoRef = doc(db, "pedidos", pedidoId);
@@ -721,16 +820,55 @@
 
                 usuarioInfo.textContent = `👤 ${pedidoData.nombreUsuario || 'Usuario'} • ${pedidoData.email || 'Sin email'} • 📅 ${new Date(pedidoData.fecha).toLocaleString('es-MX')}`;
 
-                productosContainer.innerHTML = pedidoData.productos.map((prod, index) => `
+                // ===== MOSTRAR RESUMEN DE DESCUENTOS =====
+                const tieneDescuento = pedidoData.descuento && pedidoData.descuento > 0;
+                if (tieneDescuento) {
+                    resumenContainer.classList.remove('hidden');
+                    resumenContainer.innerHTML = `
+                        <div class="flex flex-wrap items-center gap-2 text-sm">
+                            <span class="text-gray-500">Subtotal:</span>
+                            <span class="text-gray-400 line-through">$${pedidoData.total}</span>
+                            <span class="text-emerald-600 font-medium">$${pedidoData.totalConDescuento}</span>
+                            <span class="text-emerald-500 text-xs">-$${pedidoData.descuento}</span>
+                            ${pedidoData.cuponesUsados ? pedidoData.cuponesUsados.map(c => `
+                                <span class="cupon-tag">${c.codigo}</span>
+                            `).join('') : ''}
+                        </div>
+                    `;
+                } else {
+                    resumenContainer.classList.add('hidden');
+                }
+
+                // ===== MOSTRAR PRODUCTOS =====
+                productosContainer.innerHTML = pedidoData.productos.map((prod, index) => {
+                    const tienePrecioConDescuento = prod.precioOriginal && prod.precioOriginal !== prod.precio;
+                    const precioMostrar = prod.precio || prod.precioOriginal || 0;
+                    const precioOriginal = prod.precioOriginal || prod.precio || 0;
+                    
+                    return `
                     <div class="flex items-center gap-3 p-2 rounded-xl border border-gray-100 hover:bg-gray-50/50 transition ${prod.confirmado ? 'seleccionado' : ''}">
                         <input type="checkbox" class="producto-checkbox" data-index="${index}" ${prod.confirmado ? 'checked' : ''}>
                         <div class="flex-1">
                             <p class="text-sm font-medium text-gray-800">${prod.nombre}</p>
-                            <p class="text-xs text-gray-500">$${prod.precio} x ${prod.cantidad || 1} = $${prod.precio * (prod.cantidad || 1)}</p>
+                            <p class="text-xs text-gray-500">
+                                ${tienePrecioConDescuento ? `
+                                    <span class="precio-original-tachado">$${prod.precioOriginal}</span>
+                                    <span class="precio-descuento">$${prod.precio}</span>
+                                ` : `
+                                    $${precioMostrar}
+                                `}
+                                × ${prod.cantidad || 1}
+                                = ${tienePrecioConDescuento ? 
+                                    `<span class="precio-descuento">$${(prod.precio || 0) * (prod.cantidad || 1)}</span>` :
+                                    `$${precioMostrar * (prod.cantidad || 1)}`
+                                }
+                            </p>
                         </div>
-                        <span class="text-xs text-gray-400">${prod.confirmado ? '✅ Confirmado' : '⏳ Pendiente'}</span>
+                        <span class="text-xs ${prod.confirmado ? 'text-emerald-500' : 'text-gray-400'}">
+                            ${prod.confirmado ? '✅ Confirmado' : '⏳ Pendiente'}
+                        </span>
                     </div>
-                `).join('');
+                `}).join('');
 
                 modal.classList.remove('hidden');
 
@@ -747,91 +885,154 @@
         }
 
         // ===== CONFIRMAR SELECCIONADOS =====
-        async function confirmarSeleccionados() {
-            if (!pedidoSeleccionadoId) {
-                alert('No hay pedido seleccionado');
-                return;
+       // ===== CONFIRMAR SELECCIONADOS (VERSIÓN CORREGIDA) =====
+async function confirmarSeleccionados() {
+    if (!pedidoSeleccionadoId) {
+        alert('No hay pedido seleccionado');
+        return;
+    }
+
+    const checkboxes = document.querySelectorAll('#detalleProductos .producto-checkbox');
+    const indicesSeleccionados = [];
+
+    checkboxes.forEach((cb, index) => {
+        if (cb.checked) {
+            indicesSeleccionados.push(index);
+        }
+    });
+
+    if (indicesSeleccionados.length === 0) {
+        alert('⚠️ Selecciona al menos un producto para confirmar');
+        return;
+    }
+
+    if (!confirm(`¿Confirmar ${indicesSeleccionados.length} producto(s) seleccionado(s)?`)) return;
+
+    try {
+        const btn = document.getElementById('confirmarSeleccionBtn');
+        btn.textContent = '⏳ Confirmando...';
+        btn.disabled = true;
+
+        const pedidoRef = doc(db, "pedidos", pedidoSeleccionadoId);
+        const pedidoSnap = await getDoc(pedidoRef);
+        const pedidoData = pedidoSnap.data();
+
+        if (!pedidoData) throw new Error('Pedido no encontrado');
+
+        // Actualizar productos confirmados
+        const productosActualizados = pedidoData.productos.map((prod, index) => ({
+            ...prod,
+            confirmado: indicesSeleccionados.includes(index)
+        }));
+
+        const todosConfirmados = productosActualizados.every(p => p.confirmado);
+        const ningunoConfirmado = productosActualizados.every(p => !p.confirmado);
+
+        let nuevoEstado = 'pendiente';
+        if (todosConfirmados) {
+            nuevoEstado = 'completado';
+        } else if (!ningunoConfirmado) {
+            nuevoEstado = 'parcial';
+        }
+
+        // ==========================================
+        // ✅ GUARDAR EN EL HISTORIAL DEL USUARIO
+        // ==========================================
+        const productosConfirmados = productosActualizados.filter(p => p.confirmado);
+        
+        if (productosConfirmados.length > 0 && pedidoData.usuarioId) {
+            // Calcular totales
+            const totalConfirmado = productosConfirmados.reduce((sum, p) => {
+                const precio = p.precio || p.precioOriginal || 0;
+                return sum + (precio * (p.cantidad || 1));
+            }, 0);
+
+            // Calcular descuento proporcional si existe
+            let descuentoProporcional = 0;
+            if (pedidoData.descuento && pedidoData.descuento > 0) {
+                const totalOriginal = pedidoData.total || 0;
+                if (totalOriginal > 0) {
+                    const porcentaje = totalConfirmado / totalOriginal;
+                    descuentoProporcional = Math.round(pedidoData.descuento * porcentaje);
+                }
             }
 
-            const checkboxes = document.querySelectorAll('#detalleProductos .producto-checkbox');
-            const indicesSeleccionados = [];
+            // Preparar los productos para el historial
+            const productosParaHistorial = productosConfirmados.map(p => ({
+                id: p.id || 'unknown',
+                nombre: p.nombre || 'Producto',
+                precio: p.precio || p.precioOriginal || 0,
+                cantidad: p.cantidad || 1,
+                imagen: p.imagen || 'logo.png',
+                talla: p.talla || '',
+                color: p.color || '',
+                precioOriginal: p.precioOriginal || p.precio || 0
+            }));
 
-            checkboxes.forEach((cb, index) => {
-                if (cb.checked) {
-                    indicesSeleccionados.push(index);
-                }
+            // ✅ Guardar en compras/{uid}/items
+            const compraRef = collection(db, "compras", pedidoData.usuarioId, "items");
+            await addDoc(compraRef, {
+                productos: productosParaHistorial,
+                total: totalConfirmado,
+                descuento: descuentoProporcional,
+                totalConDescuento: Math.max(0, totalConfirmado - descuentoProporcional),
+                cuponesUsados: pedidoData.cuponesUsados || [],
+                fecha: new Date().toISOString(),
+                estado: 'completado',
+                pedidoId: pedidoSeleccionadoId,
+                fechaConfirmacion: new Date().toISOString()
             });
 
-            if (indicesSeleccionados.length === 0) {
-                alert('⚠️ Selecciona al menos un producto para confirmar');
-                return;
-            }
+            console.log('✅ Historial guardado en compras/' + pedidoData.usuarioId + '/items');
+            console.log('📦 Productos guardados:', productosParaHistorial.length);
+        }
 
-            if (!confirm(`¿Confirmar ${indicesSeleccionados.length} producto(s) seleccionado(s)?`)) return;
+        // Actualizar el pedido
+        await updateDoc(pedidoRef, {
+            productos: productosActualizados,
+            estado: nuevoEstado,
+            fechaConfirmacion: new Date().toISOString()
+        });
 
-            try {
-                const btn = document.getElementById('confirmarSeleccionBtn');
-                btn.textContent = '⏳ Confirmando...';
-                btn.disabled = true;
-
-                const pedidoRef = doc(db, "pedidos", pedidoSeleccionadoId);
-                const pedidoSnap = await getDoc(pedidoRef);
-                const pedidoData = pedidoSnap.data();
-
-                if (!pedidoData) throw new Error('Pedido no encontrado');
-
-                // Actualizar productos confirmados
-                const productosActualizados = pedidoData.productos.map((prod, index) => ({
-                    ...prod,
-                    confirmado: indicesSeleccionados.includes(index)
-                }));
-
-                const todosConfirmados = productosActualizados.every(p => p.confirmado);
-                const ningunoConfirmado = productosActualizados.every(p => !p.confirmado);
-
-                let nuevoEstado = 'pendiente';
-                if (todosConfirmados) {
-                    nuevoEstado = 'completado';
-                } else if (!ningunoConfirmado) {
-                    nuevoEstado = 'parcial';
+        // ===== MARCAR CUPONES COMO USADOS SI ES COMPLETADO =====
+        if (nuevoEstado === 'completado' && pedidoData.cuponesUsados && pedidoData.cuponesUsados.length > 0) {
+            for (const cupon of pedidoData.cuponesUsados) {
+                try {
+                    // Buscar el cupón en Firestore
+                    const q = query(
+                        collection(db, "cupones"),
+                        where("codigo", "==", cupon.codigo)
+                    );
+                    const snapshot = await getDocs(q);
+                    if (!snapshot.empty) {
+                        const docRef = snapshot.docs[0].ref;
+                        await updateDoc(docRef, {
+                            usos: increment(1),
+                            usuariosUsados: arrayUnion(pedidoData.usuarioId)
+                        });
+                        console.log(`✅ Cupón ${cupon.codigo} marcado como usado`);
+                    }
+                } catch (error) {
+                    console.error('❌ Error al marcar cupón:', error);
                 }
-
-                await updateDoc(pedidoRef, {
-                    productos: productosActualizados,
-                    estado: nuevoEstado,
-                    fechaConfirmacion: new Date().toISOString()
-                });
-
-                // Guardar productos confirmados en el historial del usuario
-                const productosConfirmados = productosActualizados.filter(p => p.confirmado);
-                if (productosConfirmados.length > 0) {
-                    const totalConfirmado = productosConfirmados.reduce((sum, p) => sum + (p.precio * (p.cantidad || 1)), 0);
-                    
-                    const compraRef = collection(db, "compras", pedidoData.usuarioId, "items");
-                    await addDoc(compraRef, {
-                        fecha: pedidoData.fecha,
-                        productos: productosConfirmados,
-                        total: totalConfirmado,
-                        estado: 'completada'
-                    });
-                }
-
-                alert(`✅ ${productosConfirmados.length} producto(s) confirmado(s) y guardados en el historial del usuario`);
-
-                cerrarDetalle();
-                await cargarPedidos();
-
-                btn.textContent = '✅ Confirmar productos seleccionados';
-                btn.disabled = false;
-
-            } catch (error) {
-                console.error('❌ Error:', error);
-                alert('❌ Error al confirmar: ' + error.message);
-                document.getElementById('confirmarSeleccionBtn').textContent = '✅ Confirmar productos seleccionados';
-                document.getElementById('confirmarSeleccionBtn').disabled = false;
             }
         }
 
+        alert(`✅ ${productosConfirmados.length} producto(s) confirmado(s) y guardados en el historial`);
+
+        cerrarDetalle();
+        await cargarPedidos();
+
+        btn.textContent = '✅ Confirmar productos seleccionados';
+        btn.disabled = false;
+
+    } catch (error) {
+        console.error('❌ Error:', error);
+        alert('❌ Error al confirmar: ' + error.message);
+        document.getElementById('confirmarSeleccionBtn').textContent = '✅ Confirmar productos seleccionados';
+        document.getElementById('confirmarSeleccionBtn').disabled = false;
+    }
+}
         // ===== CAMBIAR TAB =====
         function cambiarTab(tab) {
             tabActual = tab;

@@ -151,6 +151,26 @@
         .seccion-flexible {
             background-color: #111827 !important;
         }
+
+        /* ===== FOOTER MÓVIL: ocultar Enlaces y Dirección ===== */
+        @media (max-width: 640px) {
+            .footer-enlaces,
+            .footer-direccion {
+                display: none !important;
+            }
+            .footer-grid-mobile {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 1.5rem !important;
+            }
+            .footer-derechos-mobile {
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+                text-align: center !important;
+            }
+            .footer-derechos-mobile p {
+                font-size: 0.7rem !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-white text-gray-800">
@@ -319,7 +339,7 @@
                     <a href="involucrate.html" class="btn-primary text-white font-semibold py-2.5 sm:py-3 px-5 sm:px-8 rounded-full shadow-lg transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base">
                         Quiero unirme →
                     </a>
-                    <a href="#informacion" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white font-semibold py-2.5 sm:py-3 px-5 sm:px-8 rounded-full hover:bg-white/20 transition text-center text-sm sm:text-base">
+                    <a href="nosotros.html" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white font-semibold py-2.5 sm:py-3 px-5 sm:px-8 rounded-full hover:bg-white/20 transition text-center text-sm sm:text-base">
                         Conocer más
                     </a>
                 </div>
@@ -388,103 +408,86 @@
  
  
         <!-- ========== SECCION PROXIMOS EVENTOS ========== -->
-        <section class="seccion-flexible relative py-12 sm:py-16 md:py-20 bg-cover bg-center bg-no-repeat" style="background-image: url('./IMAGES/foto42.jpg'); background-position: center; background-size: cover;">
-            <div class="absolute inset-0 bg-black/40"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
+<section class="seccion-flexible relative py-12 sm:py-16 md:py-20 bg-cover bg-center bg-no-repeat" style="background-image: url('./IMAGES/foto42.jpg'); background-position: center; background-size: cover;">
+    <div class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
+        
+        <div class="text-center mb-8 sm:mb-10 md:mb-12">
+            <span class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.3em] font-semibold text-indigo-300">Calendario</span>
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">Proximos eventos</h2>
+            <div class="w-16 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 mx-auto mt-3 sm:mt-4 rounded-full"></div>
+            <p class="text-gray-200 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base">
+                No te pierdas nuestras actividades. Vive encuentros transformadores junto a toda la familia EJL.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
             
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-5 md:px-6 lg:px-8">
-                
-                <div class="text-center mb-8 sm:mb-10 md:mb-12">
-                    <span class="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.3em] font-semibold text-indigo-300">Calendario</span>
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">Proximos eventos</h2>
-                    <div class="w-16 h-0.5 bg-gradient-to-r from-indigo-400 to-purple-400 mx-auto mt-3 sm:mt-4 rounded-full"></div>
-                    <p class="text-gray-200 mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base">
-                        No te pierdas nuestras actividades. Vive encuentros transformadores junto a toda la familia EJL.
+            <!-- Evento 1 -->
+            <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
+                <div class="h-40 sm:h-48 overflow-hidden">
+                    <img src="./IMAGES/1_oracion.jpg" alt="Evento de oración" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5 sm:p-6">
+                    <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Despierta al Avivamiento</h3>
+                    <p class="text-gray-200 mt-2 text-sm leading-relaxed">
+                        Reunion de Oracion mensual a cargo de la sociedad de Jovenes EJL.
                     </p>
                 </div>
- 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-                    <!-- Evento 1 -->
-                    <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
-                        <div class="h-40 sm:h-48 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center">
-                            <svg class="w-12 h-12 sm:w-16 sm:h-16 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                            </svg>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Nombre del evento</h3>
-                            <p class="text-gray-200 mt-2 text-sm leading-relaxed">
-                                Descripcion breve del evento. Una experiencia unica para crecer en fe y comunidad.
-                            </p>
-                            <a href="#" class="inline-flex items-center mt-4 text-indigo-300 font-medium text-sm group-hover:text-indigo-200 transition">
-                                Saber mas 
-                                <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Evento 2 -->
-                    <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
-                        <div class="h-40 sm:h-48 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center">
-                            <svg class="w-12 h-12 sm:w-16 sm:h-16 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 5v2m0 4v2m0 4v2M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"></path>
-                            </svg>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Nombre del evento</h3>
-                            <p class="text-gray-200 mt-2 text-sm leading-relaxed">
-                                Descripcion breve del evento. Una experiencia unica para crecer en fe y comunidad.
-                            </p>
-                            <a href="#" class="inline-flex items-center mt-4 text-indigo-300 font-medium text-sm group-hover:text-indigo-200 transition">
-                                Saber mas 
-                                <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                    <!-- Evento 3 -->
-                    <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
-                        <div class="h-40 sm:h-48 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 flex items-center justify-center">
-                            <svg class="w-12 h-12 sm:w-16 sm:h-16 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                        </div>
-                        <div class="p-5 sm:p-6">
-                            <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Nombre del evento</h3>
-                            <p class="text-gray-200 mt-2 text-sm leading-relaxed">
-                                Descripcion breve del evento. Una experiencia unica para crecer en fe y comunidad.
-                            </p>
-                            <a href="#" class="inline-flex items-center mt-4 text-indigo-300 font-medium text-sm group-hover:text-indigo-200 transition">
-                                Saber mas 
-                                <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
+            </div>
+
+            <!-- Evento 2 -->
+            <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
+                <div class="h-40 sm:h-48 overflow-hidden">
+                    <img src="./IMAGES/2_evento.jpg" alt="Evento de jóvenes" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 </div>
- 
-                <div class="text-center mt-8 sm:mt-10 md:mt-12">
-                    <a href="eventos.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 sm:py-3 px-5 sm:px-8 rounded-full transition shadow-lg hover:shadow-indigo-500/25 text-sm sm:text-base">
-                        Ver todos los eventos
-                        <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                        </svg>
-                    </a>
+                <div class="p-5 sm:p-6">
+                    <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Nombre del evento</h3>
+                    <p class="text-gray-200 mt-2 text-sm leading-relaxed">
+                        Descripcion breve del evento. Una experiencia unica para crecer en fe y comunidad.
+                    </p>
                 </div>
             </div>
-        </section>
+
+            <!-- Evento 3 -->
+            <div class="group bg-black/30 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/20 transition-all duration-500 hover:border-indigo-400/50 hover:bg-black/40">
+                <div class="h-40 sm:h-48 overflow-hidden">
+                    <img src="./IMAGES/3_evento.jpg" alt="Evento de adoración" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-5 sm:p-6">
+                    <div class="text-sm font-semibold text-indigo-300">Proximamente</div>
+                    <h3 class="text-lg sm:text-xl font-bold text-white mt-1">Nombre del evento</h3>
+                    <p class="text-gray-200 mt-2 text-sm leading-relaxed">
+                        Descripcion breve del evento. Una experiencia unica para crecer en fe y comunidad.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-8 sm:mt-10 md:mt-12">
+            <a href="eventos.html" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 sm:py-3 px-5 sm:px-8 rounded-full transition shadow-lg hover:shadow-indigo-500/25 text-sm sm:text-base">
+                Ver todos los eventos
+                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
  
         <!-- ========== FOOTER ========== -->
         <footer class="bg-gray-900 border-t border-gray-800 pt-10 sm:pt-12 md:pt-16 pb-6 sm:pb-8">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 footer-grid-mobile">
+                    <!-- Columna 1 - Logo y descripción -->
                     <div class="text-center sm:text-left">
                         <div class="flex items-center justify-center sm:justify-start space-x-2">
                             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg overflow-hidden flex-shrink-0">
@@ -494,7 +497,9 @@
                         </div>
                         <p class="mt-3 text-sm text-gray-400">Ejército Juvenil Libano<br>Amigos por siempre</p>
                     </div>
-                    <div class="text-center sm:text-left">
+
+                    <!-- Columna 2 - Enlaces (oculta en móvil) -->
+                    <div class="text-center sm:text-left footer-enlaces">
                         <h4 class="text-white font-semibold mb-3">Enlaces</h4>
                         <ul class="space-y-1.5 text-sm">
                             <li><a href="index.html" class="text-gray-400 hover:text-indigo-400 transition duration-300">Inicio</a></li>
@@ -506,6 +511,8 @@
                             <li><a href="merch.html" class="text-gray-400 hover:text-indigo-400 transition duration-300">Merch</a></li>
                         </ul>
                     </div>
+
+                    <!-- Columna 3 - Contacto -->
                     <div class="text-center sm:text-left">
                         <h4 class="text-white font-semibold mb-3">Contacto</h4>
                         <ul class="space-y-1.5 text-sm text-gray-400">
@@ -525,7 +532,9 @@
                             </a>
                         </div>
                     </div>
-                    <div class="text-center sm:text-left">
+
+                    <!-- Columna 4 - Dirección (oculta en móvil) -->
+                    <div class="text-center sm:text-left footer-direccion">
                         <h4 class="text-white font-semibold mb-3">Dirección</h4>
                         <p class="text-sm text-gray-400 leading-relaxed">
                             Calle Ángela Peralta No. 206<br>
@@ -534,8 +543,10 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- Línea divisoria y créditos -->
                 <div class="border-t border-gray-800 mt-8 sm:mt-10 pt-6 sm:pt-8">
-                    <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+                    <div class="flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left footer-derechos-mobile">
                         <p class="text-xs sm:text-sm text-gray-500">© 2025 Ejército Juvenil Libano. Todos los derechos reservados.</p>
                         <p class="text-xs text-gray-400">Diseñado y desarrollado por <span class="text-indigo-400 font-semibold hover:text-indigo-300 transition duration-300">Levi Jafet y Abigail Espinosa</span></p>
                     </div>
